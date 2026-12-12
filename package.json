@@ -1,0 +1,13 @@
+{
+  "name": "digital-wealth-farm-backend",
+  "version": "1.0.0",
+  "description": "Backend and Frontend for Digital Wealth Farm with automatic BTC and XMR verification",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}
