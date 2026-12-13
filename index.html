@@ -1,2286 +1,1112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مزرعة الثروة الرقمية | منصة الاستثمار في الدجاج والأغنام</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --emerald-dark: #064e3b;
-            --emerald-main: #059669;
-            --emerald-bright: #10b981;
-            --gold-main: #f59e0b;
-            --bg-page: #f4f7f5;
-            --surface-white: #ffffff;
-            --text-dark: #0f172a;
-            --border-subtle: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .bg-hero-gradient {
-            background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #065f46 100%);
-        }
-
-        .bg-wallet-card {
-            background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
-            box-shadow: 0 20px 35px -10px rgba(6, 78, 59, 0.35);
-        }
-
-        .premium-card {
-            background: var(--surface-white);
-            border: 1px solid var(--border-subtle);
-            border-radius: 1.5rem;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .premium-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 30px -10px rgba(6, 78, 59, 0.12);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 0.875rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #022c22;
-            border: none;
-            border-radius: 0.875rem;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-crypto {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: #fbbf24;
-            border: 1px solid #334155;
-            border-radius: 0.875rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .styled-input {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 0.875rem;
-            background-color: #f8fafc;
-            color: #0f172a;
-            font-size: 0.95rem;
-            font-weight: 600;
-            outline: none;
-        }
-
-        .styled-input:focus {
-            border-color: #059669;
-            background-color: #ffffff;
-        }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 44, 34, 0.78);
-            backdrop-filter: blur(8px);
-            z-index: 100;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-backdrop.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            border-radius: 1.75rem;
-            width: 100%;
-            max-width: 470px;
-            padding: 1.75rem;
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .is-hidden {
-            display: none !important;
-        }
-
-        .crypto-addr {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            word-break: break-all;
-            direction: ltr;
-            text-align: left;
-        }
-
-        #toast-box {
-            position: fixed;
-            bottom: 1.25rem;
-            left: 1rem;
-            right: 1rem;
-            max-width: 420px;
-            margin: 0 auto;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            pointer-events: none;
-        }
-
-        .toast-item {
-            pointer-events: auto;
-            padding: 0.9rem 1.1rem;
-            border-radius: 1rem;
-            font-weight: 700;
-            font-size: 0.88rem;
-            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.25);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مزرعة الثروة الرقمية | منصة الاستثمار في الدجاج والأغنام</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--emerald-dark:#064e3b;--emerald-main:#059669;--emerald-bright:#10b981;--gold-main:#f59e0b;--bg-page:#f4f7f5;--surface-white:#ffffff;--text-dark:#0f172a;--border-subtle:#e2e8f0;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo','Tajawal',system-ui,-apple-system,sans-serif;}
+body{background-color:var(--bg-page);color:var(--text-dark);line-height:1.6;overflow-x:hidden;}
+.bg-hero-gradient{background:linear-gradient(135deg,#022c22 0%,#064e3b 55%,#065f46 100%);}
+.bg-wallet-card{background:linear-gradient(145deg,#064e3b 0%,#022c22 100%);box-shadow:0 20px 35px -10px rgba(6,78,59,0.35);}
+.premium-card{background:var(--surface-white);border:1px solid var(--border-subtle);border-radius:1.5rem;box-shadow:0 10px 25px -5px rgba(15,23,42,0.05);transition:transform 0.25s ease,box-shadow 0.25s ease;}
+.premium-card:hover{transform:translateY(-3px);box-shadow:0 20px 30px -10px rgba(6,78,59,0.12);}
+.btn-primary{background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#fff;border:none;border-radius:0.875rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;}
+.btn-gold{background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:#022c22;border:none;border-radius:0.875rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;}
+.btn-crypto{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);color:#fbbf24;border:1px solid #334155;border-radius:0.875rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;}
+.btn-danger{background:linear-gradient(135deg,#e11d48 0%,#9f1239 100%);color:#fff;border:none;border-radius:0.875rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;}
+.styled-input{width:100%;padding:0.85rem 1rem;border:1.5px solid #cbd5e1;border-radius:0.875rem;background-color:#f8fafc;color:#0f172a;font-size:0.95rem;font-weight:600;outline:none;}
+.styled-input:focus{border-color:#059669;background-color:#fff;}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,44,34,0.78);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-backdrop.active{display:flex;}
+.modal-box{background:#fff;border-radius:1.75rem;width:100%;max-width:520px;padding:1.75rem;max-height:92vh;overflow-y:auto;}
+.is-hidden{display:none !important;}
+.crypto-addr{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;word-break:break-all;direction:ltr;text-align:left;}
+#toast-box{position:fixed;bottom:1.25rem;left:1rem;right:1rem;max-width:420px;margin:0 auto;z-index:200;display:flex;flex-direction:column;gap:0.6rem;pointer-events:none;}
+.toast-item{pointer-events:auto;padding:0.9rem 1.1rem;border-radius:1rem;font-weight:700;font-size:0.88rem;box-shadow:0 15px 30px -5px rgba(0,0,0,0.25);}
+.badge-pending{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+.badge-approved{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;}
+.badge-rejected{background:#ffe4e6;color:#9f1239;border:1px solid #fda4af;}
+.badge-waiting{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:0.6rem;text-align:right;font-size:0.8rem;border-bottom:1px solid #e2e8f0;}
+th{background:#f8fafc;font-weight:800;color:#0f172a;}
+</style>
 </head>
 <body>
 
-    <div id="toast-box"></div>
+<div id="toast-box"></div>
 
-    <header style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50;">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+<header style="background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-hero-gradient flex items-center justify-center text-white shadow-md shrink-0">
+        <span class="text-amber-400 font-black text-xl">🌾</span>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-xl font-black text-slate-900 leading-tight">مزرعة الثروة الرقمية</h1>
+        <p class="text-[11px] font-bold text-emerald-700">تحقق تلقائي بعد 24 ساعة + موافقة إدارية</p>
+      </div>
+    </div>
+
+    <div id="guest-header-controls" class="flex items-center gap-2">
+      <button onclick="openSupportModal()" class="px-3 py-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black">💬 الدعم</button>
+      <button onclick="openAuthModal('login')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-extrabold text-xs sm:text-sm">تسجيل الدخول</button>
+      <button onclick="openAuthModal('register')" class="btn-primary px-4 py-2.5 text-xs sm:text-sm">إنشاء حساب</button>
+    </div>
+
+    <div id="user-header-controls" class="is-hidden flex items-center gap-2 sm:gap-3">
+      <div class="hidden md:flex flex-col text-left pl-2 border-l border-slate-200">
+        <span id="header-user-name" class="text-xs font-black text-slate-900">المستثمر</span>
+        <span id="header-user-email" class="text-[11px] text-slate-500">user@email.com</span>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
+        <span class="text-[11px] font-bold text-emerald-800">الرصيد:</span>
+        <span id="header-balance" class="text-sm sm:text-base font-black text-emerald-700">$0.00</span>
+      </div>
+      <button id="admin-btn" onclick="openAdminPanel()" class="is-hidden px-3 py-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs sm:text-sm font-black">🛠️ لوحة الإدارة</button>
+      <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold px-3 py-2 text-xs sm:text-sm">+ إيداع BTC/XMR</button>
+      <button onclick="openSupportModal()" class="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black">💬</button>
+      <button onclick="logoutUser()" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black">خروج</button>
+    </div>
+  </div>
+</header>
+
+<div id="pending-banner" class="is-hidden bg-amber-500 text-slate-950 border-b border-amber-600">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+    <span id="pending-banner-text">لديك طلب قيد الانتظار (24 ساعة) ثم يحتاج موافقة إدارية.</span>
+    <a href="#pending-orders-section" class="underline font-black">متابعة حالة الطلب ↓</a>
+  </div>
+</div>
+
+<section class="bg-hero-gradient text-white py-12 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-extrabold">
+          <span>مراجعة إدارية يدوية بعد 24 ساعة من التحقق التلقائي</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+          امتلك قطيعك الخاص واستثمر في <span class="text-amber-400">الدجاج والأغنام</span>
+        </h2>
+        <p class="text-emerald-100 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0">
+          الدجاج بسعر <strong class="text-white">$18</strong> وعائد يومي <strong class="text-amber-300">$0.08</strong>، والأغنام بسعر <strong class="text-white">$325</strong> وعائد يومي <strong class="text-amber-300">$1.40</strong>. يتم التحقق تلقائياً بعد <strong>24 ساعة</strong> ثم تتم المراجعة الإدارية يدوياً.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#livestock-market" class="btn-gold px-7 py-3.5 text-sm sm:text-base">تصفح سوق المواشي</a>
+          <button id="hero-register-btn" onclick="openAuthModal('register')" class="px-7 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white font-extrabold text-sm sm:text-base">إنشاء حساب مستثمر</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-wallet-card border border-emerald-500/30 rounded-3xl p-6 sm:p-7 text-white">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+            <div>
+              <span class="text-xs text-emerald-300 font-bold block">محفظة الاستثمار الرقمية</span>
+              <h3 id="wallet-owner-title" class="text-lg font-black text-white mt-0.5">حساب زائر (سجّل الدخول)</h3>
+            </div>
+            <span class="text-2xl">💳</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs text-emerald-200 block">الرصيد المتاح</span>
+              <span id="card-balance" class="text-2xl sm:text-3xl font-black text-white mt-1 block">$0.00</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs text-amber-200 block">الأرباح المتراكمة</span>
+              <span id="card-profits" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">$0.00</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5 mb-5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-200">الدجاج المملوك ($0.08/يوم):</span>
+              <span id="card-chickens-count" class="font-black text-white">0 دجاجة</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-200">الأغنام المملوكة ($1.40/يوم):</span>
+              <span id="card-sheep-count" class="font-black text-white">0 رأس</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <span class="text-amber-300 font-bold">العائد اليومي المتوقع:</span>
+              <span id="card-daily-income" class="font-black text-emerald-400">$0.00 / يوم</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-amber-200">📅 حد السحب الشهري (مرة واحدة)</span>
+              <span id="withdraw-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black">متاح</span>
+            </div>
+            <div class="text-[11px] text-amber-100 font-bold mb-2">
+              يمكنك سحب الأرباح <strong class="text-white">مرة واحدة فقط شهرياً</strong>. السحب المتاح: <span id="withdraw-available" class="text-amber-300 font-black">$0.00</span>
+            </div>
+            <div class="text-[11px] text-amber-200/80">آخر سحب: <span id="last-withdraw-date">لم يتم السحب بعد</span></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold py-3 px-4 text-xs sm:text-sm">+ إيداع BTC / XMR</button>
+            <button id="withdraw-btn" onclick="collectProfits()" class="py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-extrabold text-xs sm:text-sm">سحب الأرباح</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="livestock-market" class="py-14 max-w-7xl mx-auto px-4 sm:px-6">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">سوق الاستثمار الحي</span>
+    <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3">اختر باقة المواشي وابدأ الاستثمار</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="premium-card overflow-hidden flex flex-col justify-between">
+      <div>
+        <div class="p-6 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-4xl">🐔</div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">الدجاج البياض المنتج</h3>
+              <p class="text-xs text-slate-600 font-semibold">ربح يومي $0.08 للدجاجة</p>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="text-xs text-slate-500 font-bold block">السعر</span>
+            <span class="text-3xl font-black text-emerald-700">$18</span>
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 font-bold block">اليومي</span><span class="text-base font-black text-emerald-700">$0.08</span></div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 font-bold block">الشهري</span><span class="text-base font-black text-emerald-700">$2.40</span></div>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[11px] text-amber-800 font-bold block">السنوي</span><span class="text-base font-black text-amber-700">$29.20</span></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-slate-700 block">عدد الدجاج:</span>
+              <span class="text-xs text-slate-500">الإجمالي: <strong id="chicken-total-cost" class="text-emerald-700 text-sm">$18</strong></span>
+            </div>
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-hero-gradient flex items-center justify-center text-white shadow-md shrink-0">
-                    <span class="text-amber-400 font-black text-xl">🌾</span>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-black text-slate-900 leading-tight">مزرعة الثروة الرقمية</h1>
-                    <p class="text-[11px] font-bold text-emerald-700">تحقق تلقائي عبر البلوكشين BTC & XMR</p>
-                </div>
+              <button onclick="updateQty('chicken', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
+              <span id="chicken-qty" class="w-8 text-center font-black text-lg">1</span>
+              <button onclick="updateQty('chicken', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
             </div>
-
-            <div id="guest-header-controls" class="flex items-center gap-2">
-                <button onclick="openSupportModal()" class="px-3 py-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black">💬 الدعم</button>
-                <button onclick="openAuthModal('login')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-extrabold text-xs sm:text-sm">
-                    تسجيل الدخول
-                </button>
-                <button onclick="openAuthModal('register')" class="btn-primary px-4 py-2.5 text-xs sm:text-sm">
-                    إنشاء حساب
-                </button>
-            </div>
-
-            <div id="user-header-controls" class="is-hidden flex items-center gap-2 sm:gap-3">
-                <div class="hidden md:flex flex-col text-left pl-2 border-l border-slate-200">
-                    <span id="header-user-name" class="text-xs font-black text-slate-900">المستثمر</span>
-                    <span id="header-user-email" class="text-[11px] text-slate-500">user@email.com</span>
-                </div>
-
-                <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
-                    <span class="text-[11px] font-bold text-emerald-800">الرصيد:</span>
-                    <span id="header-balance" class="text-sm sm:text-base font-black text-emerald-700">$0.00</span>
-                </div>
-
-                <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold px-3 py-2 text-xs sm:text-sm">
-                    + إيداع BTC/XMR
-                </button>
-
-                <button onclick="openSupportModal()" class="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black flex items-center gap-1.5">
-                    <span>💬</span> <span class="hidden sm:inline">الدعم الفني</span>
-                </button>
-
-                <button onclick="logoutUser()" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black">
-                    خروج
-                </button>
-            </div>
+          </div>
         </div>
-    </header>
-
-    <div id="pending-banner" class="is-hidden bg-amber-500 text-slate-950 border-b border-amber-600">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
-            <span id="pending-banner-text">لديك طلب قيد التحقق التلقائي على البلوكشين (30 دقيقة).</span>
-            <a href="#pending-orders-section" class="underline font-black">متابعة حالة الطلب ↓</a>
-        </div>
+      </div>
+      <div class="px-6 pb-6 space-y-2.5">
+        <button onclick="openCryptoPaymentModal('buy_chicken')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">₿ شراء عبر BTC/XMR (انتظار 24 ساعة + موافقة)</button>
+        <button onclick="purchaseFromBalance('chicken')" class="btn-primary w-full py-3 text-xs sm:text-sm">شراء من الرصيد المتاح</button>
+      </div>
     </div>
 
-    <section class="bg-hero-gradient text-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-extrabold">
-                        <span>ربط مباشر مع شبكة Bitcoin و Monero للقبول والرفض التلقائي</span>
-                    </div>
-
-                    <h2 class="text-3xl sm:text-5xl font-black leading-tight">
-                        امتلك قطيعك الخاص واستثمر في <span class="text-amber-400">الدجاج والأغنام</span>
-                    </h2>
-
-                    <p class="text-emerald-100 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0">
-                        الدجاج بسعر <strong class="text-white">$18</strong> وعائد يومي <strong class="text-amber-300">$0.08</strong>، والأغنام بسعر <strong class="text-white">$325</strong> وعائد يومي <strong class="text-amber-300">$1.40</strong>. يتم فحص التحويل تلقائياً لمدة <strong>30 دقيقة</strong> ثم قبوله أو رفضه.
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="#livestock-market" class="btn-gold px-7 py-3.5 text-sm sm:text-base">تصفح سوق المواشي</a>
-                        <button id="hero-register-btn" onclick="openAuthModal('register')" class="px-7 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white font-extrabold text-sm sm:text-base">
-                            إنشاء حساب مستثمر
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <div class="bg-wallet-card border border-emerald-500/30 rounded-3xl p-6 sm:p-7 text-white">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                            <div>
-                                <span class="text-xs text-emerald-300 font-bold block">محفظة الاستثمار الرقمية</span>
-                                <h3 id="wallet-owner-title" class="text-lg font-black text-white mt-0.5">حساب زائر (سجّل الدخول)</h3>
-                            </div>
-                            <span class="text-2xl">💳</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mb-5">
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="text-xs text-emerald-200 block">الرصيد المتاح</span>
-                                <span id="card-balance" class="text-2xl sm:text-3xl font-black text-white mt-1 block">$0.00</span>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="text-xs text-amber-200 block">الأرباح المتراكمة</span>
-                                <span id="card-profits" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">$0.00</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5 mb-5 text-xs sm:text-sm">
-                            <div class="flex items-center justify-between">
-                                <span class="text-emerald-200">الدجاج المملوك ($0.08/يوم):</span>
-                                <span id="card-chickens-count" class="font-black text-white">0 دجاجة</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-emerald-200">الأغنام المملوكة ($1.40/يوم):</span>
-                                <span id="card-sheep-count" class="font-black text-white">0 رأس</span>
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-white/10">
-                                <span class="text-amber-300 font-bold">العائد اليومي المتوقع:</span>
-                                <span id="card-daily-income" class="font-black text-emerald-400">$0.00 / يوم</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 mb-4">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-extrabold text-amber-200">📅 حد السحب الشهري (مرة واحدة)</span>
-                                <span id="withdraw-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black">متاح</span>
-                            </div>
-                            <div class="text-[11px] text-amber-100 font-bold mb-2">
-                                يمكنك سحب الأرباح <strong class="text-white">مرة واحدة فقط شهرياً</strong>. السحب المتاح: <span id="withdraw-available" class="text-amber-300 font-black">$0.00</span>
-                            </div>
-                            <div class="text-[11px] text-amber-200/80">
-                                آخر سحب: <span id="last-withdraw-date">لم يتم السحب بعد</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold py-3 px-4 text-xs sm:text-sm">+ إيداع BTC / XMR</button>
-                            <button id="withdraw-btn" onclick="collectProfits()" class="py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-extrabold text-xs sm:text-sm">سحب الأرباح</button>
-                        </div>
-                    </div>
-                </div>
+    <div class="premium-card overflow-hidden flex flex-col justify-between border-2 border-emerald-500/30">
+      <div>
+        <div class="p-6 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center text-4xl">🐑</div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">الأغنام السلالية الممتازة</h3>
+              <p class="text-xs text-slate-600 font-semibold">ربح يومي $1.40 للرأس الواحد</p>
             </div>
+          </div>
+          <div class="text-left">
+            <span class="text-xs text-slate-500 font-bold block">السعر</span>
+            <span class="text-3xl font-black text-emerald-700">$325</span>
+          </div>
         </div>
-    </section>
-
-    <section id="livestock-market" class="py-14 max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">سوق الاستثمار الحي</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3">اختر باقة المواشي وابدأ الاستثمار</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="premium-card overflow-hidden flex flex-col justify-between">
-                <div>
-                    <div class="p-6 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-4xl">🐔</div>
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900">الدجاج البياض المنتج</h3>
-                                <p class="text-xs text-slate-600 font-semibold">ربح يومي $0.08 للدجاجة</p>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <span class="text-xs text-slate-500 font-bold block">السعر</span>
-                            <span class="text-3xl font-black text-emerald-700">$18</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 space-y-4">
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">اليومي</span>
-                                <span class="text-base font-black text-emerald-700">$0.08</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">الشهري</span>
-                                <span class="text-base font-black text-emerald-700">$2.40</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                                <span class="text-[11px] text-amber-800 font-bold block">السنوي</span>
-                                <span class="text-base font-black text-amber-700">$29.20</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">عدد الدجاج:</span>
-                                <span class="text-xs text-slate-500">الإجمالي: <strong id="chicken-total-cost" class="text-emerald-700 text-sm">$18</strong></span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <button onclick="updateQty('chicken', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
-                                <span id="chicken-qty" class="w-8 text-center font-black text-lg">1</span>
-                                <button onclick="updateQty('chicken', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="px-6 pb-6 space-y-2.5">
-                    <button onclick="openCryptoPaymentModal('buy_chicken')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">
-                        ₿ شراء مباشر عبر BTC أو XMR (تحقق 30 دقيقة)
-                    </button>
-                    <button onclick="purchaseFromBalance('chicken')" class="btn-primary w-full py-3 text-xs sm:text-sm">
-                        شراء من رصيد المحفظة المتاح
-                    </button>
-                </div>
+        <div class="p-6 space-y-4">
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 font-bold block">اليومي</span><span class="text-base font-black text-emerald-700">$1.40</span></div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 font-bold block">الشهري</span><span class="text-base font-black text-emerald-700">$42.00</span></div>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[11px] text-amber-800 font-bold block">السنوي</span><span class="text-base font-black text-amber-700">$511.00</span></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-slate-700 block">عدد الأغنام:</span>
+              <span class="text-xs text-slate-500">الإجمالي: <strong id="sheep-total-cost" class="text-emerald-700 text-sm">$325</strong></span>
             </div>
-
-            <div class="premium-card overflow-hidden flex flex-col justify-between border-2 border-emerald-500/30">
-                <div>
-                    <div class="p-6 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center text-4xl">🐑</div>
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900">الأغنام السلالية الممتازة</h3>
-                                <p class="text-xs text-slate-600 font-semibold">ربح يومي $1.40 للرأس الواحد</p>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <span class="text-xs text-slate-500 font-bold block">السعر</span>
-                            <span class="text-3xl font-black text-emerald-700">$325</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 space-y-4">
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">اليومي</span>
-                                <span class="text-base font-black text-emerald-700">$1.40</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">الشهري</span>
-                                <span class="text-base font-black text-emerald-700">$42.00</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                                <span class="text-[11px] text-amber-800 font-bold block">السنوي</span>
-                                <span class="text-base font-black text-amber-700">$511.00</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">عدد الأغنام:</span>
-                                <span class="text-xs text-slate-500">الإجمالي: <strong id="sheep-total-cost" class="text-emerald-700 text-sm">$325</strong></span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <button onclick="updateQty('sheep', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
-                                <span id="sheep-qty" class="w-8 text-center font-black text-lg">1</span>
-                                <button onclick="updateQty('sheep', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="px-6 pb-6 space-y-2.5">
-                    <button onclick="openCryptoPaymentModal('buy_sheep')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">
-                        ₿ شراء مباشر عبر BTC أو XMR (تحقق 30 دقيقة)
-                    </button>
-                    <button onclick="purchaseFromBalance('sheep')" class="btn-gold w-full py-3 text-xs sm:text-sm">
-                        شراء من رصيد المحفظة المتاح
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-slate-900 text-white border border-slate-800">
-            <h3 class="text-xl sm:text-2xl font-black mb-4">عناوين المحافظ الرسمية (BTC & XMR)</h3>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="p-5 rounded-2xl bg-slate-800 border border-amber-500/30 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-amber-400 text-sm">Bitcoin (BTC)</span>
-                        <button onclick="copyWalletAddress('btc')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">نسخ العنوان</button>
-                    </div>
-                    <div id="display-btc-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-amber-300 crypto-addr select-all">
-                        bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh
-                    </div>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-slate-800 border border-orange-500/30 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-orange-400 text-sm">Monero (XMR)</span>
-                        <button onclick="copyWalletAddress('xmr')" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white font-black text-xs">نسخ العنوان</button>
-                    </div>
-                    <div id="display-xmr-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-orange-300 crypto-addr select-all">
-                        46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pending-orders-section" class="py-10 bg-amber-50/70 border-t border-amber-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">طلبات الإيداع والشراء (فحص تلقائي خلال 30 دقيقة)</h2>
-            <p class="text-xs text-slate-600 mb-6">يفحص الخادم المعاملة على البلوكشين بعد انتهاء 30 دقيقة: إذا وصل التحويل بالمبلغ المطلوب يُقبل تلقائياً، وإلا يُرفض تلقائياً.</p>
-            <div id="pending-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">
-                    لا توجد طلبات قيد الانتظار حالياً.
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-12 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حظيرتي وسجل الاستثمارات</h2>
-                <button onclick="simulateOneDay()" class="btn-gold px-5 py-3 text-xs sm:text-sm">☀️ محاكاة مرور يوم (+احتساب الأرباح)</button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div class="p-6 rounded-3xl bg-amber-50 border border-amber-200">
-                        <span class="text-3xl">🐔</span>
-                        <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الدجاج</h3>
-                        <p class="text-sm mt-2">العدد: <strong id="barn-chickens">0 دجاجة</strong></p>
-                        <p class="text-sm mt-1">العائد اليومي: <strong id="barn-chickens-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-emerald-50 border border-emerald-200">
-                        <span class="text-3xl">🐑</span>
-                        <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الأغنام</h3>
-                        <p class="text-sm mt-2">العدد: <strong id="barn-sheep">0 رأس</strong></p>
-                        <p class="text-sm mt-1">العائد اليومي: <strong id="barn-sheep-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 premium-card p-6">
-                    <h3 class="text-base font-black text-slate-900 pb-3 mb-3 border-b border-slate-200">سجل المعاملات المالية</h3>
-                    <div id="tx-history-list" class="space-y-2.5 max-h-72 overflow-y-auto">
-                        <div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- نافذة الدعم الفني -->
-    <div id="support-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black text-slate-900">💬 الدعم الفني</h3>
-                <button onclick="closeSupportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 mb-4 text-xs text-sky-900 font-bold">
-                فريق الدعم متاح على مدار الساعة لمساعدتك في أي استفسار يخص الاستثمار أو السحب أو التحقق من التحويلات.
-            </div>
-
-            <div class="space-y-2.5 mb-4">
-                <a href="https://wa.me/1234567890" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
-                    <span class="text-2xl">📱</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">واتساب</div>
-                        <div class="text-[11px] text-slate-600">رد فوري خلال دقائق</div>
-                    </div>
-                    <span class="text-emerald-700 font-black text-xs">←</span>
-                </a>
-
-                <a href="https://t.me/maxis_alex21" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 transition">
-                    <span class="text-2xl">✈️</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">تيليجرام</div>
-                        <div class="text-[11px] text-slate-600">دعم مباشر 24/7</div>
-                    </div>
-                    <span class="text-sky-700 font-black text-xs">←</span>
-                </a>
-
-                <a href="mailto:support@dwf-farm.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
-                    <span class="text-2xl">📧</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">البريد الإلكتروني</div>
-                        <div class="text-[11px] text-slate-600">support@dwf-farm.com</div>
-                    </div>
-                    <span class="text-amber-700 font-black text-xs">←</span>
-                </a>
-            </div>
-
-            <div class="border-t border-slate-200 pt-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">أو أرسل رسالة مباشرة:</label>
-                <textarea id="support-message" rows="3" placeholder="اكتب استفسارك هنا..." class="styled-input text-sm mb-2.5" style="resize:none;"></textarea>
-                <button onclick="submitSupportMessage()" class="btn-primary w-full py-3 text-sm">إرسال الرسالة</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="auth-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-black mb-4">✕</button>
-            <h3 id="auth-heading" class="text-xl font-black text-slate-900 text-center mb-4">تسجيل الدخول</h3>
-
-            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-5">
-                <button type="button" id="btn-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm">تسجيل الدخول</button>
-                <button type="button" id="btn-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm">إنشاء حساب جديد</button>
-            </div>
-
-            <form id="form-login" onsubmit="submitLogin(event)" class="space-y-4">
-                <input type="email" id="login-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
-                <input type="password" id="login-pass" required placeholder="كلمة المرور" dir="ltr" class="styled-input text-right">
-                <button type="submit" class="btn-primary w-full py-3.5">دخول</button>
-            </form>
-
-            <form id="form-register" onsubmit="submitRegister(event)" class="space-y-3.5 is-hidden">
-                <input type="text" id="reg-fullname" required placeholder="الاسم الكامل" class="styled-input">
-                <input type="email" id="reg-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
-                <input type="password" id="reg-pass" required minlength="6" placeholder="كلمة المرور (6 أحرف فأكثر)" dir="ltr" class="styled-input text-right">
-                <button type="submit" class="btn-gold w-full py-3.5">إنشاء الحساب</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="crypto-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="flex items-center justify-between mb-3">
-                <h3 id="crypto-modal-title" class="text-lg font-black text-slate-900">الدفع عبر BTC أو XMR</h3>
-                <button onclick="closeCryptoModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
-            </div>
-
-            <div id="crypto-order-summary" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-4 text-xs text-emerald-900 font-bold"></div>
-
-            <div class="grid grid-cols-2 gap-2.5 mb-4">
-                <button type="button" id="select-btc-btn" onclick="selectCryptoCurrency('btc')" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-50 font-black text-xs sm:text-sm">₿ Bitcoin (BTC)</button>
-                <button type="button" id="select-xmr-btn" onclick="selectCryptoCurrency('xmr')" class="p-3 rounded-xl border border-slate-300 bg-white font-bold text-xs sm:text-sm">ɱ Monero (XMR)</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-slate-900 text-white mb-4 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span id="modal-wallet-label" class="text-xs font-extrabold text-amber-400">عنوان محفظة BTC:</span>
-                    <button type="button" onclick="copySelectedModalAddress()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">نسخ</button>
-                </div>
-                <div id="modal-wallet-address" class="p-2.5 rounded-xl bg-slate-950 text-[11px] text-amber-300 crypto-addr select-all"></div>
-            </div>
-
-            <div id="deposit-amount-wrapper" class="mb-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المبلغ بالدولار ($):</label>
-                <input type="number" id="crypto-usd-amount" min="1" step="any" value="100" class="styled-input font-black">
-            </div>
-
-            <div class="mb-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">معرف التحويل (TXID):</label>
-                <input type="text" id="crypto-txid-input" placeholder="64 خانة Hex..." dir="ltr" class="styled-input text-xs font-mono">
-            </div>
-
-            <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-300 p-3 rounded-xl font-bold mb-4">
-                سيدخل الطلب في حالة انتظار لمدة 30 دقيقة للتحقق التلقائي على البلوكشين؛ إذا نجح التحويل يُضاف الرصيد، وإلا يُرفض تلقائياً.
-            </p>
-
-            <button onclick="submitCryptoOrderToPending()" class="btn-primary w-full py-3.5 text-sm sm:text-base">
-                إرسال الطلب للتحقق (30 دقيقة)
-            </button>
-        </div>
-    </div>
-
-    <script>
-        const API_BASE = '';
-        const PRICES = { chicken: 18, sheep: 325 };
-        const DAILY_PROFIT = { chicken: 0.08, sheep: 1.40 };
-        const WAIT_DURATION_MS = 30 * 60 * 1000;
-
-        let WALLETS = {
-            btc: 'bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh',
-            xmr: '46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP'
-        };
-
-        let activeEmail = localStorage.getItem('dwf_session_email') || null;
-        let currentUser = null;
-        let selectedCrypto = 'btc';
-        let currentPaymentMode = 'deposit';
-        let qtyState = { chicken: 1, sheep: 1 };
-
-        async function refreshUserState() {
-            if (!activeEmail) {
-                currentUser = null;
-                renderAll();
-                return;
-            }
-            try {
-                const res = await fetch(`${API_BASE}/api/user?email=${encodeURIComponent(activeEmail)}`);
-                if (!res.ok) {
-                    activeEmail = null;
-                    localStorage.removeItem('dwf_session_email');
-                    currentUser = null;
-                    renderAll();
-                    return;
-                }
-                const data = await res.json();
-                currentUser = data;
-                if (data.wallets) {
-                    WALLETS = data.wallets;
-                    document.getElementById('display-btc-wallet').textContent = WALLETS.btc;
-                    document.getElementById('display-xmr-wallet').textContent = WALLETS.xmr;
-                }
-                renderAll();
-            } catch (e) {
-                renderAll();
-            }
-        }
-
-        setInterval(() => {
-            if (activeEmail) refreshUserState();
-            else renderPendingOrdersOnly();
-        }, 5000);
-
-        window.copyWalletAddress = function(coin) {
-            navigator.clipboard?.writeText(WALLETS[coin]);
-            notify(`تم نسخ عنوان ${coin.toUpperCase()}`, 'success');
-        };
-
-        window.copySelectedModalAddress = function() {
-            copyWalletAddress(selectedCrypto);
-        };
-
-        window.openAuthModal = function(mode = 'login') {
-            switchAuthTab(mode);
-            document.getElementById('auth-modal').classList.add('active');
-        };
-
-        window.closeAuthModal = function() {
-            document.getElementById('auth-modal').classList.remove('active');
-        };
-
-        window.switchAuthTab = function(mode) {
-            const loginForm = document.getElementById('form-login');
-            const regForm = document.getElementById('form-register');
-            const btnLogin = document.getElementById('btn-tab-login');
-            const btnRegister = document.getElementById('btn-tab-register');
-            if (mode === 'login') {
-                loginForm.classList.remove('is-hidden');
-                regForm.classList.add('is-hidden');
-                btnLogin.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
-                btnRegister.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
-                document.getElementById('auth-heading').textContent = 'تسجيل الدخول للمزرعة';
-            } else {
-                loginForm.classList.add('is-hidden');
-                regForm.classList.remove('is-hidden');
-                btnRegister.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
-                btnLogin.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
-                document.getElementById('auth-heading').textContent = 'إنشاء حساب مستثمر جديد';
-            }
-        };
-
-        window.submitRegister = async function(e) {
-            e.preventDefault();
-            const fullName = document.getElementById('reg-fullname').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const password = document.getElementById('reg-pass').value;
-
-            try {
-                const res = await fetch(`${API_BASE}/api/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ fullName, email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'خطأ في التسجيل', 'error');
-
-                activeEmail = data.email;
-                localStorage.setItem('dwf_session_email', activeEmail);
-                closeAuthModal();
-                await refreshUserState();
-                notify('تم إنشاء الحساب بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        window.submitLogin = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-pass').value;
-
-            try {
-                const res = await fetch(`${API_BASE}/api/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'خطأ في الدخول', 'error');
-
-                activeEmail = data.email;
-                localStorage.setItem('dwf_session_email', activeEmail);
-                closeAuthModal();
-                await refreshUserState();
-                notify('تم تسجيل الدخول بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        window.logoutUser = function() {
-            activeEmail = null;
-            currentUser = null;
-            localStorage.removeItem('dwf_session_email');
-            renderAll();
-            notify('تم تسجيل الخروج', 'info');
-        };
-
-        window.openCryptoPaymentModal = function(mode) {
-            if (!currentUser) {
-                notify('سجّل الدخول أو أنشئ حساباً أولاً', 'warning');
-                return openAuthModal('register');
-            }
-            currentPaymentMode = mode;
-            const summaryEl = document.getElementById('crypto-order-summary');
-            const amountWrapper = document.getElementById('deposit-amount-wrapper');
-            const amountInput = document.getElementById('crypto-usd-amount');
-
-            if (mode === 'buy_chicken') {
-                const cost = qtyState.chicken * PRICES.chicken;
-                summaryEl.textContent = `شراء ${qtyState.chicken} دجاجة — المبلغ: $${cost.toFixed(2)}`;
-                amountInput.value = cost;
-                amountWrapper.classList.add('is-hidden');
-            } else if (mode === 'buy_sheep') {
-                const cost = qtyState.sheep * PRICES.sheep;
-                summaryEl.textContent = `شراء ${qtyState.sheep} رأس غنم — المبلغ: $${cost.toFixed(2)}`;
-                amountInput.value = cost;
-                amountWrapper.classList.add('is-hidden');
-            } else {
-                summaryEl.textContent = 'إيداع رصيد في المحفظة عبر BTC أو XMR';
-                amountInput.value = 100;
-                amountWrapper.classList.remove('is-hidden');
-            }
-
-            selectCryptoCurrency(selectedCrypto);
-            document.getElementById('crypto-txid-input').value = '';
-            document.getElementById('crypto-modal').classList.add('active');
-        };
-
-        window.closeCryptoModal = function() {
-            document.getElementById('crypto-modal').classList.remove('active');
-        };
-
-        window.selectCryptoCurrency = function(coin) {
-            selectedCrypto = coin;
-            document.getElementById('modal-wallet-label').textContent = coin === 'btc' ? 'عنوان محفظة BTC:' : 'عنوان محفظة XMR:';
-            document.getElementById('modal-wallet-address').textContent = WALLETS[coin];
-        };
-
-        window.submitCryptoOrderToPending = async function() {
-            if (!currentUser) return;
-            const txid = document.getElementById('crypto-txid-input').value.trim();
-            const amount = Number(document.getElementById('crypto-usd-amount').value);
-            const qty = currentPaymentMode === 'buy_chicken' ? qtyState.chicken : qtyState.sheep;
-
-            try {
-                const res = await fetch(`${API_BASE}/api/crypto-order`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: activeEmail,
-                        mode: currentPaymentMode,
-                        coin: selectedCrypto.toUpperCase(),
-                        amount,
-                        qty,
-                        txid
-                    })
-                });
-
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'تعذر إرسال الطلب', 'error');
-
-                closeCryptoModal();
-                await refreshUserState();
-                notify('الطلب الآن قيد الانتظار لمدة 30 دقيقة للتحقق التلقائي', 'warning');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        window.updateQty = function(type, delta) {
-            if (type === 'chicken') {
-                qtyState.chicken = Math.max(1, qtyState.chicken + delta);
-                document.getElementById('chicken-qty').textContent = qtyState.chicken;
-                document.getElementById('chicken-total-cost').textContent = `$${qtyState.chicken * PRICES.chicken}`;
-            } else {
-                qtyState.sheep = Math.max(1, qtyState.sheep + delta);
-                document.getElementById('sheep-qty').textContent = qtyState.sheep;
-                document.getElementById('sheep-total-cost').textContent = `$${qtyState.sheep * PRICES.sheep}`;
-            }
-        };
-
-        window.purchaseFromBalance = async function(type) {
-            if (!currentUser) return openAuthModal('register');
-            try {
-                const res = await fetch(`${API_BASE}/api/purchase-balance`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail, type, qty: qtyState[type] })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'error');
-                await refreshUserState();
-                notify('تم الشراء بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        window.simulateOneDay = async function() {
-            if (!currentUser) return openAuthModal('register');
-            try {
-                const res = await fetch(`${API_BASE}/api/simulate-day`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'warning');
-                await refreshUserState();
-                notify(`تمت إضافة أرباح يوم واحد: +$${Number(data.daily).toFixed(2)}`, 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        // ============ الدعم الفني ============
-        window.openSupportModal = function() {
-            document.getElementById('support-modal').classList.add('active');
-        };
-
-        window.closeSupportModal = function() {
-            document.getElementById('support-modal').classList.remove('active');
-        };
-
-        window.submitSupportMessage = async function() {
-            const msg = document.getElementById('support-message').value.trim();
-            if (!msg) return notify('اكتب رسالتك أولاً', 'warning');
-
-            try {
-                await fetch(`${API_BASE}/api/support-message`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: activeEmail || 'guest',
-                        message: msg,
-                        time: new Date().toISOString()
-                    })
-                });
-            } catch (e) {
-                // نحفظ محلياً كنسخة احتياطية
-                const local = JSON.parse(localStorage.getItem('dwf_support_msgs') || '[]');
-                local.push({ email: activeEmail || 'guest', message: msg, time: new Date().toISOString() });
-                localStorage.setItem('dwf_support_msgs', JSON.stringify(local));
-            }
-
-            document.getElementById('support-message').value = '';
-            notify('✅ تم إرسال رسالتك، سيتواصل معك فريق الدعم قريباً', 'success');
-            closeSupportModal();
-        };
-
-        // ============ حد السحب الشهري ============
-        function getLastWithdrawTimestamp() {
-            if (!activeEmail) return 0;
-            const stored = localStorage.getItem(`dwf_last_withdraw_${activeEmail}`);
-            return stored ? Number(stored) : 0;
-        }
-
-        function setLastWithdrawTimestamp() {
-            if (!activeEmail) return;
-            localStorage.setItem(`dwf_last_withdraw_${activeEmail}`, String(Date.now()));
-        }
-
-        function canWithdrawThisMonth() {
-            const last = getLastWithdrawTimestamp();
-            if (!last) return true;
-            const lastDate = new Date(last);
-            const now = new Date();
-            return (now.getFullYear() > lastDate.getFullYear()) ||
-                   (now.getFullYear() === lastDate.getFullYear() && now.getMonth() > lastDate.getMonth());
-        }
-
-        function getWithdrawStatusText() {
-            const last = getLastWithdrawTimestamp();
-            if (!last) return 'لم يتم السحب بعد';
-            const d = new Date(last);
-            return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
-        }
-
-        function renderWithdrawLimitUI() {
-            const availableEl = document.getElementById('withdraw-available');
-            const statusBadge = document.getElementById('withdraw-status-badge');
-            const lastDateEl = document.getElementById('last-withdraw-date');
-            const withdrawBtn = document.getElementById('withdraw-btn');
-
-            if (!availableEl || !statusBadge || !lastDateEl || !withdrawBtn) return;
-
-            const profits = currentUser ? Number(currentUser.profits || 0) : 0;
-            availableEl.textContent = `$${profits.toFixed(2)}`;
-            lastDateEl.textContent = getWithdrawStatusText();
-
-            const canWithdraw = canWithdrawThisMonth();
-            const hasProfits = profits > 0;
-
-            if (!currentUser) {
-                statusBadge.textContent = 'سجّل الدخول';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-slate-500/30 text-slate-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            } else if (!canWithdraw) {
-                statusBadge.textContent = 'استُخدم هذا الشهر';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = '⏳ استُخدم السحب الشهري';
-            } else if (!hasProfits) {
-                statusBadge.textContent = 'لا توجد أرباح';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            } else {
-                statusBadge.textContent = '✅ متاح';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black';
-                withdrawBtn.disabled = false;
-                withdrawBtn.style.opacity = '1';
-                withdrawBtn.style.cursor = 'pointer';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            }
-        }
-
-        window.collectProfits = async function() {
-            if (!currentUser) return openAuthModal('register');
-
-            if (!canWithdrawThisMonth()) {
-                return notify('⛔ يمكنك السحب مرة واحدة فقط شهرياً. آخر سحب كان في ' + getWithdrawStatusText(), 'warning');
-            }
-
-            const profits = Number(currentUser.profits || 0);
-            if (profits <= 0) {
-                return notify('لا توجد أرباح قابلة للسحب حالياً', 'info');
-            }
-
-            try {
-                const res = await fetch(`${API_BASE}/api/collect-profits`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'info');
-
-                setLastWithdrawTimestamp();
-                await refreshUserState();
-                notify(`✅ تم تحويل $${profits.toFixed(2)} إلى رصيدك (السحب الشهري مستخدم)`, 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
-
-        function formatRemaining(ms) {
-            if (ms <= 0) return '00:00';
-            const totalSec = Math.floor(ms / 1000);
-            const m = Math.floor(totalSec / 60);
-            const s = totalSec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function renderPendingOrdersOnly() {
-            const container = document.getElementById('pending-orders-list');
-            const banner = document.getElementById('pending-banner');
-
-            if (!currentUser || !currentUser.pendingOrders || !currentUser.pendingOrders.length) {
-                banner.classList.add('is-hidden');
-                container.innerHTML = `<div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">لا توجد طلبات قيد الانتظار حالياً.</div>`;
-                return;
-            }
-
-            const now = Date.now();
-            const pendingList = currentUser.pendingOrders.filter(o => o.status === 'pending');
-            if (pendingList.length > 0) {
-                banner.classList.remove('is-hidden');
-                document.getElementById('pending-banner-text').textContent =
-                    `⏳ لديك (${pendingList.length}) طلب قيد التحقق التلقائي على البلوكشين — المتبقي: ${formatRemaining(pendingList[0].expiresAt - now)}`;
-            } else {
-                banner.classList.add('is-hidden');
-            }
-
-            container.innerHTML = currentUser.pendingOrders.slice(0, 10).map(order => {
-                if (order.status === 'pending') {
-                    return `
-                        <div class="p-5 rounded-2xl bg-white border-2 border-amber-400 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs">⏳ قيد الانتظار (30 دقيقة)</span>
-                                <span class="text-xs font-black text-amber-700">متبقي: ${formatRemaining(order.expiresAt - now)}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <div class="font-black text-sm text-slate-900">${order.title} (${order.coin})</div>
-                                    <div class="text-[11px] font-mono text-slate-500">TXID: ${order.txid.slice(0, 16)}...</div>
-                                </div>
-                                <span class="text-lg font-black text-slate-900">$${Number(order.amount).toFixed(2)}</span>
-                            </div>
-                        </div>
-                    `;
-                }
-                if (order.status === 'approved') {
-                    return `
-                        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-1">
-                            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs">✅ مقبول تلقائياً</span>
-                            <div class="font-black text-sm text-slate-900 pt-1">${order.title} (${order.coin}) — $${Number(order.amount).toFixed(2)}</div>
-                            <div class="text-[11px] text-emerald-800 font-bold">${order.decisionReason || ''}</div>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-300 space-y-1">
-                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-xs">❌ مرفوض تلقائياً</span>
-                        <div class="font-black text-sm text-slate-900 pt-1">${order.title} (${order.coin}) — $${Number(order.amount).toFixed(2)}</div>
-                        <div class="text-[11px] text-rose-700 font-bold">${order.decisionReason || 'لم يتم تأكيد التحويل'}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderAll() {
-            const isAuth = Boolean(currentUser);
-            document.getElementById('guest-header-controls').classList.toggle('is-hidden', isAuth);
-            document.getElementById('user-header-controls').classList.toggle('is-hidden', !isAuth);
-            document.getElementById('hero-register-btn').classList.toggle('is-hidden', isAuth);
-
-            const balance = isAuth ? Number(currentUser.balance || 0) : 0;
-            const profits = isAuth ? Number(currentUser.profits || 0) : 0;
-            const chickens = isAuth ? Number(currentUser.chickens || 0) : 0;
-            const sheep = isAuth ? Number(currentUser.sheep || 0) : 0;
-            const dailyTotal = (chickens * DAILY_PROFIT.chicken) + (sheep * DAILY_PROFIT.sheep);
-
-            if (isAuth) {
-                document.getElementById('header-user-name').textContent = currentUser.fullName;
-                document.getElementById('header-user-email').textContent = currentUser.email;
-                document.getElementById('wallet-owner-title').textContent = `محفظة: ${currentUser.fullName}`;
-            } else {
-                document.getElementById('wallet-owner-title').textContent = 'حساب زائر (سجّل الدخول)';
-            }
-
-            document.getElementById('header-balance').textContent = `$${balance.toFixed(2)}`;
-            document.getElementById('card-balance').textContent = `$${balance.toFixed(2)}`;
-            document.getElementById('card-profits').textContent = `$${profits.toFixed(2)}`;
-            document.getElementById('card-chickens-count').textContent = `${chickens} دجاجة`;
-            document.getElementById('card-sheep-count').textContent = `${sheep} رأس`;
-            document.getElementById('card-daily-income').textContent = `$${dailyTotal.toFixed(2)} / يوم`;
-
-            document.getElementById('barn-chickens').textContent = `${chickens} دجاجة`;
-            document.getElementById('barn-chickens-daily').textContent = `$${(chickens * DAILY_PROFIT.chicken).toFixed(2)} / يوم`;
-            document.getElementById('barn-sheep').textContent = `${sheep} رأس`;
-            document.getElementById('barn-sheep-daily').textContent = `$${(sheep * DAILY_PROFIT.sheep).toFixed(2)} / يوم`;
-
-            renderPendingOrdersOnly();
-
-            const list = document.getElementById('tx-history-list');
-            if (!isAuth) {
-                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>`;
-            } else if (!currentUser.transactions.length) {
-                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">لا توجد عمليات بعد.</div>`;
-            } else {
-                list.innerHTML = currentUser.transactions.slice(0, 20).map(t => `
-                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                        <div>
-                            <div class="font-extrabold text-slate-900">${t.label}</div>
-                            <div class="text-slate-400 text-[11px]">${t.time}</div>
-                        </div>
-                        <span class="font-black ${t.positive ? 'text-emerald-700' : 'text-rose-600'}">${t.amount}</span>
-                    </div>
-                `).join('');
-            }
-
-            renderWithdrawLimitUI();
-        }
-
-        function notify(message, type = 'info') {
-            const box = document.getElementById('toast-box');
-            const el = document.createElement('div');
-            const themes = {
-                success: 'background:#064e3b; color:#ffffff; border-right:5px solid #34d399;',
-                error: 'background:#881337; color:#ffffff; border-right:5px solid #fb7185;',
-                warning: 'background:#78350f; color:#ffffff; border-right:5px solid #fbbf24;',
-                info: 'background:#0f172a; color:#ffffff; border-right:5px solid #38bdf8;'
-            };
-            el.className = 'toast-item';
-            el.style.cssText = themes[type] || themes.info;
-            el.textContent = message;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 4000);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            refreshUserState();
-        });
-    </script>
-</body>
-</html>
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .premium-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 30px -10px rgba(6, 78, 59, 0.12);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 0.875rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #022c22;
-            border: none;
-            border-radius: 0.875rem;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-crypto {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: #fbbf24;
-            border: 1px solid #334155;
-            border-radius: 0.875rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .styled-input {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 0.875rem;
-            background-color: #f8fafc;
-            color: #0f172a;
-            font-size: 0.95rem;
-            font-weight: 600;
-            outline: none;
-        }
-
-        .styled-input:focus {
-            border-color: #059669;
-            background-color: #ffffff;
-        }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 44, 34, 0.78);
-            backdrop-filter: blur(8px);
-            z-index: 100;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-backdrop.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            border-radius: 1.75rem;
-            width: 100%;
-            max-width: 470px;
-            padding: 1.75rem;
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .is-hidden {
-            display: none !important;
-        }
-
-        .crypto-addr {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            word-break: break-all;
-            direction: ltr;
-            text-align: left;
-        }
-
-        #toast-box {
-            position: fixed;
-            bottom: 1.25rem;
-            left: 1rem;
-            right: 1rem;
-            max-width: 420px;
-            margin: 0 auto;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            pointer-events: none;
-        }
-
-        .toast-item {
-            pointer-events: auto;
-            padding: 0.9rem 1.1rem;
-            border-radius: 1rem;
-            font-weight: 700;
-            font-size: 0.88rem;
-            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.25);
-        }
-    </style>
-</head>
-<body>
-
-    <div id="toast-box"></div>
-
-    <header style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50;">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-hero-gradient flex items-center justify-center text-white shadow-md shrink-0">
-                    <span class="text-amber-400 font-black text-xl">🌾</span>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-black text-slate-900 leading-tight">مزرعة الثروة الرقمية</h1>
-                    <p class="text-[11px] font-bold text-emerald-700">تحقق تلقائي عبر البلوكشين BTC & XMR</p>
-                </div>
+              <button onclick="updateQty('sheep', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
+              <span id="sheep-qty" class="w-8 text-center font-black text-lg">1</span>
+              <button onclick="updateQty('sheep', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
             </div>
-
-            <div id="guest-header-controls" class="flex items-center gap-2">
-                <button onclick="openSupportModal()" class="px-3 py-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black">💬 الدعم</button>
-                <button onclick="openAuthModal('login')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-extrabold text-xs sm:text-sm">
-                    تسجيل الدخول
-                </button>
-                <button onclick="openAuthModal('register')" class="btn-primary px-4 py-2.5 text-xs sm:text-sm">
-                    إنشاء حساب
-                </button>
-            </div>
-
-            <div id="user-header-controls" class="is-hidden flex items-center gap-2 sm:gap-3">
-                <div class="hidden md:flex flex-col text-left pl-2 border-l border-slate-200">
-                    <span id="header-user-name" class="text-xs font-black text-slate-900">المستثمر</span>
-                    <span id="header-user-email" class="text-[11px] text-slate-500">user@email.com</span>
-                </div>
-
-                <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
-                    <span class="text-[11px] font-bold text-emerald-800">الرصيد:</span>
-                    <span id="header-balance" class="text-sm sm:text-base font-black text-emerald-700">$0.00</span>
-                </div>
-
-                <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold px-3 py-2 text-xs sm:text-sm">
-                    + إيداع BTC/XMR
-                </button>
-
-                <button onclick="openSupportModal()" class="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-black flex items-center gap-1.5">
-                    <span>💬</span> <span class="hidden sm:inline">الدعم الفني</span>
-                </button>
-
-                <button onclick="logoutUser()" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black">
-                    خروج
-                </button>
-            </div>
+          </div>
         </div>
-    </header>
-
-    <div id="pending-banner" class="is-hidden bg-amber-500 text-slate-950 border-b border-amber-600">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
-            <span id="pending-banner-text">لديك طلب قيد التحقق التلقائي على البلوكشين (30 دقيقة).</span>
-            <a href="#pending-orders-section" class="underline font-black">متابعة حالة الطلب ↓</a>
-        </div>
+      </div>
+      <div class="px-6 pb-6 space-y-2.5">
+        <button onclick="openCryptoPaymentModal('buy_sheep')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">₿ شراء عبر BTC/XMR (انتظار 24 ساعة + موافقة)</button>
+        <button onclick="purchaseFromBalance('sheep')" class="btn-gold w-full py-3 text-xs sm:text-sm">شراء من الرصيد المتاح</button>
+      </div>
     </div>
+  </div>
 
-    <section class="bg-hero-gradient text-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-extrabold">
-                        <span>ربط مباشر مع شبكة Bitcoin و Monero للقبول والرفض التلقائي</span>
-                    </div>
-
-                    <h2 class="text-3xl sm:text-5xl font-black leading-tight">
-                        امتلك قطيعك الخاص واستثمر في <span class="text-amber-400">الدجاج والأغنام</span>
-                    </h2>
-
-                    <p class="text-emerald-100 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0">
-                        الدجاج بسعر <strong class="text-white">$18</strong> وعائد يومي <strong class="text-amber-300">$0.08</strong>، والأغنام بسعر <strong class="text-white">$325</strong> وعائد يومي <strong class="text-amber-300">$1.40</strong>. يتم فحص التحويل تلقائياً لمدة <strong>30 دقيقة</strong> ثم قبوله أو رفضه.
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="#livestock-market" class="btn-gold px-7 py-3.5 text-sm sm:text-base">تصفح سوق المواشي</a>
-                        <button id="hero-register-btn" onclick="openAuthModal('register')" class="px-7 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white font-extrabold text-sm sm:text-base">
-                            إنشاء حساب مستثمر
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <div class="bg-wallet-card border border-emerald-500/30 rounded-3xl p-6 sm:p-7 text-white">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                            <div>
-                                <span class="text-xs text-emerald-300 font-bold block">محفظة الاستثمار الرقمية</span>
-                                <h3 id="wallet-owner-title" class="text-lg font-black text-white mt-0.5">حساب زائر (سجّل الدخول)</h3>
-                            </div>
-                            <span class="text-2xl">💳</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mb-5">
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="text-xs text-emerald-200 block">الرصيد المتاح</span>
-                                <span id="card-balance" class="text-2xl sm:text-3xl font-black text-white mt-1 block">$0.00</span>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="text-xs text-amber-200 block">الأرباح المتراكمة</span>
-                                <span id="card-profits" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">$0.00</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5 mb-5 text-xs sm:text-sm">
-                            <div class="flex items-center justify-between">
-                                <span class="text-emerald-200">الدجاج المملوك ($0.08/يوم):</span>
-                                <span id="card-chickens-count" class="font-black text-white">0 دجاجة</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-emerald-200">الأغنام المملوكة ($1.40/يوم):</span>
-                                <span id="card-sheep-count" class="font-black text-white">0 رأس</span>
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-white/10">
-                                <span class="text-amber-300 font-bold">العائد اليومي المتوقع:</span>
-                                <span id="card-daily-income" class="font-black text-emerald-400">$0.00 / يوم</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 mb-4">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-extrabold text-amber-200">📅 حد السحب الشهري (مرة واحدة)</span>
-                                <span id="withdraw-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black">متاح</span>
-                            </div>
-                            <div class="text-[11px] text-amber-100 font-bold mb-2">
-                                يمكنك سحب الأرباح <strong class="text-white">مرة واحدة فقط شهرياً</strong>. السحب المتاح: <span id="withdraw-available" class="text-amber-300 font-black">$0.00</span>
-                            </div>
-                            <div class="text-[11px] text-amber-200/80">
-                                آخر سحب: <span id="last-withdraw-date">لم يتم السحب بعد</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <button onclick="openCryptoPaymentModal('deposit')" class="btn-gold py-3 px-4 text-xs sm:text-sm">+ إيداع BTC / XMR</button>
-                            <button id="withdraw-btn" onclick="collectProfits()" class="py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-extrabold text-xs sm:text-sm">سحب الأرباح</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-slate-900 text-white border border-slate-800">
+    <h3 class="text-xl sm:text-2xl font-black mb-4">عناوين المحافظ الرسمية (BTC & XMR)</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="p-5 rounded-2xl bg-slate-800 border border-amber-500/30 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-amber-400 text-sm">Bitcoin (BTC)</span>
+          <button onclick="copyWalletAddress('btc')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">نسخ العنوان</button>
         </div>
-    </section>
-
-    <section id="livestock-market" class="py-14 max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">سوق الاستثمار الحي</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3">اختر باقة المواشي وابدأ الاستثمار</h2>
+        <div id="display-btc-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-amber-300 crypto-addr select-all">bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-800 border border-orange-500/30 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-orange-400 text-sm">Monero (XMR)</span>
+          <button onclick="copyWalletAddress('xmr')" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white font-black text-xs">نسخ العنوان</button>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="premium-card overflow-hidden flex flex-col justify-between">
-                <div>
-                    <div class="p-6 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-4xl">🐔</div>
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900">الدجاج البياض المنتج</h3>
-                                <p class="text-xs text-slate-600 font-semibold">ربح يومي $0.08 للدجاجة</p>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <span class="text-xs text-slate-500 font-bold block">السعر</span>
-                            <span class="text-3xl font-black text-emerald-700">$18</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 space-y-4">
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">اليومي</span>
-                                <span class="text-base font-black text-emerald-700">$0.08</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">الشهري</span>
-                                <span class="text-base font-black text-emerald-700">$2.40</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                                <span class="text-[11px] text-amber-800 font-bold block">السنوي</span>
-                                <span class="text-base font-black text-amber-700">$29.20</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">عدد الدجاج:</span>
-                                <span class="text-xs text-slate-500">الإجمالي: <strong id="chicken-total-cost" class="text-emerald-700 text-sm">$18</strong></span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <button onclick="updateQty('chicken', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
-                                <span id="chicken-qty" class="w-8 text-center font-black text-lg">1</span>
-                                <button onclick="updateQty('chicken', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="px-6 pb-6 space-y-2.5">
-                    <button onclick="openCryptoPaymentModal('buy_chicken')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">
-                        ₿ شراء مباشر عبر BTC أو XMR (تحقق 30 دقيقة)
-                    </button>
-                    <button onclick="purchaseFromBalance('chicken')" class="btn-primary w-full py-3 text-xs sm:text-sm">
-                        شراء من رصيد المحفظة المتاح
-                    </button>
-                </div>
-            </div>
-
-            <div class="premium-card overflow-hidden flex flex-col justify-between border-2 border-emerald-500/30">
-                <div>
-                    <div class="p-6 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center text-4xl">🐑</div>
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900">الأغنام السلالية الممتازة</h3>
-                                <p class="text-xs text-slate-600 font-semibold">ربح يومي $1.40 للرأس الواحد</p>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <span class="text-xs text-slate-500 font-bold block">السعر</span>
-                            <span class="text-3xl font-black text-emerald-700">$325</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 space-y-4">
-                        <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">اليومي</span>
-                                <span class="text-base font-black text-emerald-700">$1.40</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                                <span class="text-[11px] text-slate-500 font-bold block">الشهري</span>
-                                <span class="text-base font-black text-emerald-700">$42.00</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                                <span class="text-[11px] text-amber-800 font-bold block">السنوي</span>
-                                <span class="text-base font-black text-amber-700">$511.00</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">عدد الأغنام:</span>
-                                <span class="text-xs text-slate-500">الإجمالي: <strong id="sheep-total-cost" class="text-emerald-700 text-sm">$325</strong></span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <button onclick="updateQty('sheep', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-black text-lg">-</button>
-                                <span id="sheep-qty" class="w-8 text-center font-black text-lg">1</span>
-                                <button onclick="updateQty('sheep', 1)" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="px-6 pb-6 space-y-2.5">
-                    <button onclick="openCryptoPaymentModal('buy_sheep')" class="btn-crypto w-full py-3.5 text-sm sm:text-base">
-                        ₿ شراء مباشر عبر BTC أو XMR (تحقق 30 دقيقة)
-                    </button>
-                    <button onclick="purchaseFromBalance('sheep')" class="btn-gold w-full py-3 text-xs sm:text-sm">
-                        شراء من رصيد المحفظة المتاح
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-slate-900 text-white border border-slate-800">
-            <h3 class="text-xl sm:text-2xl font-black mb-4">عناوين المحافظ الرسمية (BTC & XMR)</h3>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="p-5 rounded-2xl bg-slate-800 border border-amber-500/30 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-amber-400 text-sm">Bitcoin (BTC)</span>
-                        <button onclick="copyWalletAddress('btc')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">نسخ العنوان</button>
-                    </div>
-                    <div id="display-btc-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-amber-300 crypto-addr select-all">
-                        bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh
-                    </div>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-slate-800 border border-orange-500/30 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-orange-400 text-sm">Monero (XMR)</span>
-                        <button onclick="copyWalletAddress('xmr')" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white font-black text-xs">نسخ العنوان</button>
-                    </div>
-                    <div id="display-xmr-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-orange-300 crypto-addr select-all">
-                        46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pending-orders-section" class="py-10 bg-amber-50/70 border-t border-amber-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">طلبات الإيداع والشراء (فحص تلقائي خلال 30 دقيقة)</h2>
-            <p class="text-xs text-slate-600 mb-6">يفحص الخادم المعاملة على البلوكشين بعد انتهاء 30 دقيقة: إذا وصل التحويل بالمبلغ المطلوب يُقبل تلقائياً، وإلا يُرفض تلقائياً.</p>
-            <div id="pending-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">
-                    لا توجد طلبات قيد الانتظار حالياً.
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-12 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حظيرتي وسجل الاستثمارات</h2>
-                <button onclick="simulateOneDay()" class="btn-gold px-5 py-3 text-xs sm:text-sm">☀️ محاكاة مرور يوم (+احتساب الأرباح)</button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div class="p-6 rounded-3xl bg-amber-50 border border-amber-200">
-                        <span class="text-3xl">🐔</span>
-                        <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الدجاج</h3>
-                        <p class="text-sm mt-2">العدد: <strong id="barn-chickens">0 دجاجة</strong></p>
-                        <p class="text-sm mt-1">العائد اليومي: <strong id="barn-chickens-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-emerald-50 border border-emerald-200">
-                        <span class="text-3xl">🐑</span>
-                        <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الأغنام</h3>
-                        <p class="text-sm mt-2">العدد: <strong id="barn-sheep">0 رأس</strong></p>
-                        <p class="text-sm mt-1">العائد اليومي: <strong id="barn-sheep-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 premium-card p-6">
-                    <h3 class="text-base font-black text-slate-900 pb-3 mb-3 border-b border-slate-200">سجل المعاملات المالية</h3>
-                    <div id="tx-history-list" class="space-y-2.5 max-h-72 overflow-y-auto">
-                        <div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- نافذة الدعم الفني -->
-    <div id="support-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black text-slate-900">💬 الدعم الفني</h3>
-                <button onclick="closeSupportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 mb-4 text-xs text-sky-900 font-bold">
-                فريق الدعم متاح على مدار الساعة لمساعدتك في أي استفسار يخص الاستثمار أو السحب أو التحقق من التحويلات.
-            </div>
-
-            <div class="space-y-2.5 mb-4">
-                <a href="https://wa.me/1234567890" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
-                    <span class="text-2xl">📱</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">واتساب</div>
-                        <div class="text-[11px] text-slate-600">رد فوري خلال دقائق</div>
-                    </div>
-                    <span class="text-emerald-700 font-black text-xs">←</span>
-                </a>
-
-                <a href="https://t.me/yourusername" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 transition">
-                    <span class="text-2xl">✈️</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">تيليجرام</div>
-                        <div class="text-[11px] text-slate-600">دعم مباشر 24/7</div>
-                    </div>
-                    <span class="text-sky-700 font-black text-xs">←</span>
-                </a>
-
-                <a href="mailto:support@dwf-farm.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
-                    <span class="text-2xl">📧</span>
-                    <div class="flex-1">
-                        <div class="font-black text-sm text-slate-900">البريد الإلكتروني</div>
-                        <div class="text-[11px] text-slate-600">support@dwf-farm.com</div>
-                    </div>
-                    <span class="text-amber-700 font-black text-xs">←</span>
-                </a>
-            </div>
-
-            <div class="border-t border-slate-200 pt-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">أو أرسل رسالة مباشرة:</label>
-                <textarea id="support-message" rows="3" placeholder="اكتب استفسارك هنا..." class="styled-input text-sm mb-2.5" style="resize:none;"></textarea>
-                <button onclick="submitSupportMessage()" class="btn-primary w-full py-3 text-sm">إرسال الرسالة</button>
-            </div>
-        </div>
+        <div id="display-xmr-wallet" class="p-3 rounded-xl bg-slate-950 text-xs text-orange-300 crypto-addr select-all">46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP</div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div id="auth-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-black mb-4">✕</button>
-            <h3 id="auth-heading" class="text-xl font-black text-slate-900 text-center mb-4">تسجيل الدخول</h3>
-
-            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-5">
-                <button type="button" id="btn-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm">تسجيل الدخول</button>
-                <button type="button" id="btn-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm">إنشاء حساب جديد</button>
-            </div>
-
-            <form id="form-login" onsubmit="submitLogin(event)" class="space-y-4">
-                <input type="email" id="login-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
-                <input type="password" id="login-pass" required placeholder="كلمة المرور" dir="ltr" class="styled-input text-right">
-                <button type="submit" class="btn-primary w-full py-3.5">دخول</button>
-            </form>
-
-            <form id="form-register" onsubmit="submitRegister(event)" class="space-y-3.5 is-hidden">
-                <input type="text" id="reg-fullname" required placeholder="الاسم الكامل" class="styled-input">
-                <input type="email" id="reg-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
-                <input type="password" id="reg-pass" required minlength="6" placeholder="كلمة المرور (6 أحرف فأكثر)" dir="ltr" class="styled-input text-right">
-                <button type="submit" class="btn-gold w-full py-3.5">إنشاء الحساب</button>
-            </form>
-        </div>
+<section id="pending-orders-section" class="py-10 bg-amber-50/70 border-t border-amber-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">طلباتك (انتظار 24 ساعة ثم مراجعة إدارية)</h2>
+    <p class="text-xs text-slate-600 mb-6">بعد مرور 24 ساعة تتحول الحالة إلى "بانتظار موافقة الإدارة" — لا تُضاف الأموال أو الدجاج أو الأغنام إلا بعد الموافقة اليدوية من لوحة الإدارة.</p>
+    <div id="pending-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">لا توجد طلبات حالياً.</div>
     </div>
+  </div>
+</section>
 
-    <div id="crypto-modal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="flex items-center justify-between mb-3">
-                <h3 id="crypto-modal-title" class="text-lg font-black text-slate-900">الدفع عبر BTC أو XMR</h3>
-                <button onclick="closeCryptoModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
-            </div>
-
-            <div id="crypto-order-summary" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-4 text-xs text-emerald-900 font-bold"></div>
-
-            <div class="grid grid-cols-2 gap-2.5 mb-4">
-                <button type="button" id="select-btc-btn" onclick="selectCryptoCurrency('btc')" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-50 font-black text-xs sm:text-sm">₿ Bitcoin (BTC)</button>
-                <button type="button" id="select-xmr-btn" onclick="selectCryptoCurrency('xmr')" class="p-3 rounded-xl border border-slate-300 bg-white font-bold text-xs sm:text-sm">ɱ Monero (XMR)</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-slate-900 text-white mb-4 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span id="modal-wallet-label" class="text-xs font-extrabold text-amber-400">عنوان محفظة BTC:</span>
-                    <button type="button" onclick="copySelectedModalAddress()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">نسخ</button>
-                </div>
-                <div id="modal-wallet-address" class="p-2.5 rounded-xl bg-slate-950 text-[11px] text-amber-300 crypto-addr select-all"></div>
-            </div>
-
-            <div id="deposit-amount-wrapper" class="mb-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المبلغ بالدولار ($):</label>
-                <input type="number" id="crypto-usd-amount" min="1" step="any" value="100" class="styled-input font-black">
-            </div>
-
-            <div class="mb-4">
-                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">معرف التحويل (TXID):</label>
-                <input type="text" id="crypto-txid-input" placeholder="64 خانة Hex..." dir="ltr" class="styled-input text-xs font-mono">
-            </div>
-
-            <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-300 p-3 rounded-xl font-bold mb-4">
-                سيدخل الطلب في حالة انتظار لمدة 30 دقيقة للتحقق التلقائي على البلوكشين؛ إذا نجح التحويل يُضاف الرصيد، وإلا يُرفض تلقائياً.
-            </p>
-
-            <button onclick="submitCryptoOrderToPending()" class="btn-primary w-full py-3.5 text-sm sm:text-base">
-                إرسال الطلب للتحقق (30 دقيقة)
-            </button>
-        </div>
+<section class="py-12 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900">حظيرتي وسجل الاستثمارات</h2>
+      <button onclick="simulateOneDay()" class="btn-gold px-5 py-3 text-xs sm:text-sm">☀️ محاكاة مرور يوم (+احتساب الأرباح)</button>
     </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="p-6 rounded-3xl bg-amber-50 border border-amber-200">
+          <span class="text-3xl">🐔</span>
+          <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الدجاج</h3>
+          <p class="text-sm mt-2">العدد: <strong id="barn-chickens">0 دجاجة</strong></p>
+          <p class="text-sm mt-1">العائد اليومي: <strong id="barn-chickens-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
+        </div>
+        <div class="p-6 rounded-3xl bg-emerald-50 border border-emerald-200">
+          <span class="text-3xl">🐑</span>
+          <h3 class="text-lg font-black text-slate-900 mt-2">قطيع الأغنام</h3>
+          <p class="text-sm mt-2">العدد: <strong id="barn-sheep">0 رأس</strong></p>
+          <p class="text-sm mt-1">العائد اليومي: <strong id="barn-sheep-daily" class="text-emerald-700">$0.00 / يوم</strong></p>
+        </div>
+      </div>
+      <div class="lg:col-span-5 premium-card p-6">
+        <h3 class="text-base font-black text-slate-900 pb-3 mb-3 border-b border-slate-200">سجل المعاملات المالية</h3>
+        <div id="tx-history-list" class="space-y-2.5 max-h-72 overflow-y-auto">
+          <div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        const API_BASE = '';
-        const PRICES = { chicken: 18, sheep: 325 };
-        const DAILY_PROFIT = { chicken: 0.08, sheep: 1.40 };
-        const WAIT_DURATION_MS = 30 * 60 * 1000;
+<!-- Support Modal -->
+<div id="support-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-black text-slate-900">💬 الدعم الفني</h3>
+      <button onclick="closeSupportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
+    </div>
+    <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 mb-4 text-xs text-sky-900 font-bold">فريق الدعم متاح على مدار الساعة.</div>
+    <div class="space-y-2.5 mb-4">
+      <a href="https://wa.me/1234567890" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><span class="text-2xl">📱</span><div class="flex-1"><div class="font-black text-sm text-slate-900">واتساب</div><div class="text-[11px] text-slate-600">رد فوري</div></div></a>
+      <a href="https://t.me/maxis_alex21" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200"><span class="text-2xl">✈️</span><div class="flex-1"><div class="font-black text-sm text-slate-900">تيليجرام</div><div class="text-[11px] text-slate-600">دعم مباشر 24/7</div></div></a>
+      <a href="mailto:support@dwf-farm.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200"><span class="text-2xl">📧</span><div class="flex-1"><div class="font-black text-sm text-slate-900">البريد</div><div class="text-[11px] text-slate-600">support@dwf-farm.com</div></div></a>
+    </div>
+    <div class="border-t border-slate-200 pt-4">
+      <label class="block text-xs font-extrabold text-slate-700 mb-1.5">أو أرسل رسالة مباشرة:</label>
+      <textarea id="support-message" rows="3" placeholder="اكتب استفسارك..." class="styled-input text-sm mb-2.5" style="resize:none;"></textarea>
+      <button onclick="submitSupportMessage()" class="btn-primary w-full py-3 text-sm">إرسال</button>
+    </div>
+  </div>
+</div>
 
-        let WALLETS = {
-            btc: 'bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh',
-            xmr: '46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP'
-        };
+<!-- Auth Modal -->
+<div id="auth-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-black mb-4">✕</button>
+    <h3 id="auth-heading" class="text-xl font-black text-slate-900 text-center mb-4">تسجيل الدخول</h3>
+    <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-5">
+      <button type="button" id="btn-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm">تسجيل الدخول</button>
+      <button type="button" id="btn-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm">إنشاء حساب جديد</button>
+    </div>
+    <form id="form-login" onsubmit="submitLogin(event)" class="space-y-4">
+      <input type="email" id="login-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
+      <input type="password" id="login-pass" required placeholder="كلمة المرور" dir="ltr" class="styled-input text-right">
+      <button type="submit" class="btn-primary w-full py-3.5">دخول</button>
+    </form>
+    <form id="form-register" onsubmit="submitRegister(event)" class="space-y-3.5 is-hidden">
+      <input type="text" id="reg-fullname" required placeholder="الاسم الكامل" class="styled-input">
+      <input type="email" id="reg-email" required placeholder="البريد الإلكتروني" dir="ltr" class="styled-input text-right">
+      <input type="password" id="reg-pass" required minlength="6" placeholder="كلمة المرور (6 أحرف فأكثر)" dir="ltr" class="styled-input text-right">
+      <button type="submit" class="btn-gold w-full py-3.5">إنشاء الحساب</button>
+    </form>
+  </div>
+</div>
 
-        let activeEmail = localStorage.getItem('dwf_session_email') || null;
-        let currentUser = null;
-        let selectedCrypto = 'btc';
-        let currentPaymentMode = 'deposit';
-        let qtyState = { chicken: 1, sheep: 1 };
+<!-- Crypto Modal -->
+<div id="crypto-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-3">
+      <h3 id="crypto-modal-title" class="text-lg font-black text-slate-900">الدفع عبر BTC أو XMR</h3>
+      <button onclick="closeCryptoModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
+    </div>
+    <div id="crypto-order-summary" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-4 text-xs text-emerald-900 font-bold"></div>
+    <div class="grid grid-cols-2 gap-2.5 mb-4">
+      <button type="button" id="select-btc-btn" onclick="selectCryptoCurrency('btc')" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-50 font-black text-xs sm:text-sm">₿ Bitcoin (BTC)</button>
+      <button type="button" id="select-xmr-btn" onclick="selectCryptoCurrency('xmr')" class="p-3 rounded-xl border border-slate-300 bg-white font-bold text-xs sm:text-sm">ɱ Monero (XMR)</button>
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900 text-white mb-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <span id="modal-wallet-label" class="text-xs font-extrabold text-amber-400">عنوان محفظة BTC:</span>
+        <button type="button" onclick="copySelectedModalAddress()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">نسخ</button>
+      </div>
+      <div id="modal-wallet-address" class="p-2.5 rounded-xl bg-slate-950 text-[11px] text-amber-300 crypto-addr select-all"></div>
+    </div>
+    <div id="deposit-amount-wrapper" class="mb-4">
+      <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المبلغ بالدولار ($):</label>
+      <input type="number" id="crypto-usd-amount" min="1" step="any" value="100" class="styled-input font-black">
+    </div>
+    <div class="mb-4">
+      <label class="block text-xs font-extrabold text-slate-700 mb-1.5">معرف التحويل (TXID):</label>
+      <input type="text" id="crypto-txid-input" placeholder="64 خانة Hex..." dir="ltr" class="styled-input text-xs font-mono">
+    </div>
+    <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-300 p-3 rounded-xl font-bold mb-4">سيدخل الطلب في حالة انتظار لمدة 24 ساعة للتحقق التلقائي، ثم يتحول إلى "بانتظار موافقة الإدارة". لا تُضاف الأموال أو الدجاج أو الأغنام إلا بعد الموافقة اليدوية.</p>
+    <button onclick="submitCryptoOrderToPending()" class="btn-primary w-full py-3.5 text-sm sm:text-base">إرسال الطلب (24 ساعة + مراجعة)</button>
+  </div>
+</div>
 
-        async function refreshUserState() {
-            if (!activeEmail) {
-                currentUser = null;
-                renderAll();
-                return;
-            }
-            try {
-                const res = await fetch(`${API_BASE}/api/user?email=${encodeURIComponent(activeEmail)}`);
-                if (!res.ok) {
-                    activeEmail = null;
-                    localStorage.removeItem('dwf_session_email');
-                    currentUser = null;
-                    renderAll();
-                    return;
-                }
-                const data = await res.json();
-                currentUser = data;
-                if (data.wallets) {
-                    WALLETS = data.wallets;
-                    document.getElementById('display-btc-wallet').textContent = WALLETS.btc;
-                    document.getElementById('display-xmr-wallet').textContent = WALLETS.xmr;
-                }
-                renderAll();
-            } catch (e) {
-                renderAll();
-            }
-        }
+<!-- Admin Modal -->
+<div id="admin-modal" class="modal-backdrop">
+  <div class="modal-box" style="max-width:900px;">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-black text-slate-900">🛠️ لوحة الإدارة — مراجعة الطلبات</h3>
+      <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-black">✕</button>
+    </div>
+    <p class="text-xs text-slate-600 mb-4">يمكنك هنا الموافقة أو الرفض يدوياً للطلبات التي انتهت مدة انتظارها (24 ساعة). الموافقة تُضيف الأموال/الدجاج/الأغنام فوراً.</p>
+    <div class="overflow-x-auto">
+      <table id="admin-orders-table">
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>النوع</th>
+            <th>العملة</th>
+            <th>المبلغ</th>
+            <th>الكمية</th>
+            <th>TXID</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="8" class="text-center text-xs text-slate-500 py-4">لا توجد طلبات للمراجعة حالياً.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-        setInterval(() => {
-            if (activeEmail) refreshUserState();
-            else renderPendingOrdersOnly();
-        }, 5000);
+<script>
+/* ============================================================
+   بيانات التطبيق — تُحفظ في localStorage
+   ============================================================ */
+const STORAGE_KEY = 'dwf_data';
+const WAIT_DURATION_MS = 24 * 60 * 60 * 1000; // 24 ساعة
 
-        window.copyWalletAddress = function(coin) {
-            navigator.clipboard?.writeText(WALLETS[coin]);
-            notify(`تم نسخ عنوان ${coin.toUpperCase()}`, 'success');
-        };
+const PRICES = { chicken: 18, sheep: 325 };
+const DAILY_PROFIT = { chicken: 0.08, sheep: 1.40 };
 
-        window.copySelectedModalAddress = function() {
-            copyWalletAddress(selectedCrypto);
-        };
+let WALLETS = {
+  btc: 'bc1q60u99t83tl62t2nh95v5x7kfqvvhw66zne5nlrwpdwync999gypq728akh',
+  xmr: '46A8EMim9xoWvx38vvKDqncMAMD88CmY9HH2wFKzqRtXcVaViQP7AgQZyrGKtNAt4MFPpTk7B86LuchyPkFnSYEx2EQY9yP'
+};
 
-        window.openAuthModal = function(mode = 'login') {
-            switchAuthTab(mode);
-            document.getElementById('auth-modal').classList.add('active');
-        };
+// كلمة مرور لوحة الإدارة (يمكنك تغييرها)
+const ADMIN_PASSWORD = 'admin123';
 
-        window.closeAuthModal = function() {
-            document.getElementById('auth-modal').classList.remove('active');
-        };
+let activeEmail = localStorage.getItem('dwf_session_email') || null;
+let currentUser = null;
+let selectedCrypto = 'btc';
+let currentPaymentMode = 'deposit';
+let qtyState = { chicken: 1, sheep: 1 };
 
-        window.switchAuthTab = function(mode) {
-            const loginForm = document.getElementById('form-login');
-            const regForm = document.getElementById('form-register');
-            const btnLogin = document.getElementById('btn-tab-login');
-            const btnRegister = document.getElementById('btn-tab-register');
-            if (mode === 'login') {
-                loginForm.classList.remove('is-hidden');
-                regForm.classList.add('is-hidden');
-                btnLogin.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
-                btnRegister.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
-                document.getElementById('auth-heading').textContent = 'تسجيل الدخول للمزرعة';
-            } else {
-                loginForm.classList.add('is-hidden');
-                regForm.classList.remove('is-hidden');
-                btnRegister.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
-                btnLogin.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
-                document.getElementById('auth-heading').textContent = 'إنشاء حساب مستثمر جديد';
-            }
-        };
+/* ---------- قراءة/كتابة قاعدة البيانات المحلية ---------- */
+function loadDB() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { users: {} };
+  } catch (e) {
+    return { users: {} };
+  }
+}
+function saveDB(db) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+}
+function getDBUser(email) {
+  const db = loadDB();
+  return db.users[email] || null;
+}
+function setDBUser(email, data) {
+  const db = loadDB();
+  db.users[email] = data;
+  saveDB(db);
+}
 
-        window.submitRegister = async function(e) {
-            e.preventDefault();
-            const fullName = document.getElementById('reg-fullname').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const password = document.getElementById('reg-pass').value;
+/* ---------- إنشاء مستخدم جديد ---------- */
+function createUser(fullName, email, password) {
+  const db = loadDB();
+  if (db.users[email]) return { error: 'هذا البريد مسجل بالفعل' };
+  const user = {
+    fullName,
+    email,
+    password, // ملاحظة: تخزين نصي بسيط (للتجربة فقط — ليس آمناً للإنتاج)
+    balance: 0,
+    profits: 0,
+    chickens: 0,
+    sheep: 0,
+    pendingOrders: [],
+    transactions: [],
+    lastWithdraw: 0,
+    createdAt: Date.now()
+  };
+  db.users[email] = user;
+  saveDB(db);
+  return { success: true, user };
+}
 
-            try {
-                const res = await fetch(`${API_BASE}/api/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ fullName, email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'خطأ في التسجيل', 'error');
+/* ---------- تسجيل الدخول ---------- */
+function authenticate(email, password) {
+  const user = getDBUser(email);
+  if (!user) return { error: 'البريد الإلكتروني غير مسجل' };
+  if (user.password !== password) return { error: 'كلمة المرور غير صحيحة' };
+  return { success: true, user };
+}
 
-                activeEmail = data.email;
-                localStorage.setItem('dwf_session_email', activeEmail);
-                closeAuthModal();
-                await refreshUserState();
-                notify('تم إنشاء الحساب بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+/* ---------- تحديث المستخدم الحالي ---------- */
+function refreshCurrentUser() {
+  if (!activeEmail) {
+    currentUser = null;
+    renderAll();
+    return;
+  }
+  const user = getDBUser(activeEmail);
+  if (!user) {
+    activeEmail = null;
+    localStorage.removeItem('dwf_session_email');
+    currentUser = null;
+    renderAll();
+    return;
+  }
+  currentUser = user;
+  renderAll();
+}
 
-        window.submitLogin = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-pass').value;
+/* ---------- معالجة الطلبات المعلقة بعد 24 ساعة ---------- */
+function processPendingOrders() {
+  if (!activeEmail) return;
+  const user = getDBUser(activeEmail);
+  if (!user) return;
+  let changed = false;
+  const now = Date.now();
+  user.pendingOrders.forEach(order => {
+    if (order.status === 'pending' && now >= order.expiresAt) {
+      order.status = 'awaiting_admin';
+      order.decisionReason = 'انتهت مدة التحقق التلقائي (24 ساعة) — بانتظار الموافقة الإدارية';
+      changed = true;
+    }
+  });
+  if (changed) {
+    setDBUser(activeEmail, user);
+    currentUser = user;
+  }
+}
 
-            try {
-                const res = await fetch(`${API_BASE}/api/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'خطأ في الدخول', 'error');
+setInterval(() => {
+  if (activeEmail) {
+    processPendingOrders();
+    refreshCurrentUser();
+  } else {
+    renderPendingOrdersOnly();
+  }
+}, 5000);
 
-                activeEmail = data.email;
-                localStorage.setItem('dwf_session_email', activeEmail);
-                closeAuthModal();
-                await refreshUserState();
-                notify('تم تسجيل الدخول بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+/* ---------- أدوات مساعدة ---------- */
+window.copyWalletAddress = function(coin) {
+  navigator.clipboard?.writeText(WALLETS[coin]);
+  notify(`تم نسخ عنوان ${coin.toUpperCase()}`, 'success');
+};
+window.copySelectedModalAddress = function() { copyWalletAddress(selectedCrypto); };
 
-        window.logoutUser = function() {
-            activeEmail = null;
-            currentUser = null;
-            localStorage.removeItem('dwf_session_email');
-            renderAll();
-            notify('تم تسجيل الخروج', 'info');
-        };
+window.openAuthModal = function(mode = 'login') {
+  switchAuthTab(mode);
+  document.getElementById('auth-modal').classList.add('active');
+};
+window.closeAuthModal = function() {
+  document.getElementById('auth-modal').classList.remove('active');
+};
+window.switchAuthTab = function(mode) {
+  const loginForm = document.getElementById('form-login');
+  const regForm = document.getElementById('form-register');
+  const btnLogin = document.getElementById('btn-tab-login');
+  const btnRegister = document.getElementById('btn-tab-register');
+  if (mode === 'login') {
+    loginForm.classList.remove('is-hidden');
+    regForm.classList.add('is-hidden');
+    btnLogin.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
+    btnRegister.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
+    document.getElementById('auth-heading').textContent = 'تسجيل الدخول للمزرعة';
+  } else {
+    loginForm.classList.add('is-hidden');
+    regForm.classList.remove('is-hidden');
+    btnRegister.className = 'py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs sm:text-sm';
+    btnLogin.className = 'py-2.5 rounded-xl text-slate-600 font-bold text-xs sm:text-sm';
+    document.getElementById('auth-heading').textContent = 'إنشاء حساب مستثمر جديد';
+  }
+};
 
-        window.openCryptoPaymentModal = function(mode) {
-            if (!currentUser) {
-                notify('سجّل الدخول أو أنشئ حساباً أولاً', 'warning');
-                return openAuthModal('register');
-            }
-            currentPaymentMode = mode;
-            const summaryEl = document.getElementById('crypto-order-summary');
-            const amountWrapper = document.getElementById('deposit-amount-wrapper');
-            const amountInput = document.getElementById('crypto-usd-amount');
+window.submitRegister = function(e) {
+  e.preventDefault();
+  const fullName = document.getElementById('reg-fullname').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const password = document.getElementById('reg-pass').value;
 
-            if (mode === 'buy_chicken') {
-                const cost = qtyState.chicken * PRICES.chicken;
-                summaryEl.textContent = `شراء ${qtyState.chicken} دجاجة — المبلغ: $${cost.toFixed(2)}`;
-                amountInput.value = cost;
-                amountWrapper.classList.add('is-hidden');
-            } else if (mode === 'buy_sheep') {
-                const cost = qtyState.sheep * PRICES.sheep;
-                summaryEl.textContent = `شراء ${qtyState.sheep} رأس غنم — المبلغ: $${cost.toFixed(2)}`;
-                amountInput.value = cost;
-                amountWrapper.classList.add('is-hidden');
-            } else {
-                summaryEl.textContent = 'إيداع رصيد في المحفظة عبر BTC أو XMR';
-                amountInput.value = 100;
-                amountWrapper.classList.remove('is-hidden');
-            }
+  const result = createUser(fullName, email, password);
+  if (result.error) return notify(result.error, 'error');
 
-            selectCryptoCurrency(selectedCrypto);
-            document.getElementById('crypto-txid-input').value = '';
-            document.getElementById('crypto-modal').classList.add('active');
-        };
+  activeEmail = email;
+  localStorage.setItem('dwf_session_email', activeEmail);
+  closeAuthModal();
+  refreshCurrentUser();
+  notify('✅ تم إنشاء الحساب بنجاح', 'success');
+};
 
-        window.closeCryptoModal = function() {
-            document.getElementById('crypto-modal').classList.remove('active');
-        };
+window.submitLogin = function(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const password = document.getElementById('login-pass').value;
 
-        window.selectCryptoCurrency = function(coin) {
-            selectedCrypto = coin;
-            document.getElementById('modal-wallet-label').textContent = coin === 'btc' ? 'عنوان محفظة BTC:' : 'عنوان محفظة XMR:';
-            document.getElementById('modal-wallet-address').textContent = WALLETS[coin];
-        };
+  const result = authenticate(email, password);
+  if (result.error) return notify(result.error, 'error');
 
-        window.submitCryptoOrderToPending = async function() {
-            if (!currentUser) return;
-            const txid = document.getElementById('crypto-txid-input').value.trim();
-            const amount = Number(document.getElementById('crypto-usd-amount').value);
-            const qty = currentPaymentMode === 'buy_chicken' ? qtyState.chicken : qtyState.sheep;
+  activeEmail = email;
+  localStorage.setItem('dwf_session_email', activeEmail);
+  closeAuthModal();
+  refreshCurrentUser();
+  notify('✅ تم تسجيل الدخول بنجاح', 'success');
+};
 
-            try {
-                const res = await fetch(`${API_BASE}/api/crypto-order`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: activeEmail,
-                        mode: currentPaymentMode,
-                        coin: selectedCrypto.toUpperCase(),
-                        amount,
-                        qty,
-                        txid
-                    })
-                });
+window.logoutUser = function() {
+  activeEmail = null;
+  currentUser = null;
+  localStorage.removeItem('dwf_session_email');
+  renderAll();
+  notify('تم تسجيل الخروج', 'info');
+};
 
-                const data = await res.json();
-                if (!res.ok) return notify(data.error || 'تعذر إرسال الطلب', 'error');
+/* ---------- الدفع عبر العملات ---------- */
+window.openCryptoPaymentModal = function(mode) {
+  if (!currentUser) {
+    notify('سجّل الدخول أو أنشئ حساباً أولاً', 'warning');
+    return openAuthModal('register');
+  }
+  currentPaymentMode = mode;
+  const summaryEl = document.getElementById('crypto-order-summary');
+  const amountWrapper = document.getElementById('deposit-amount-wrapper');
+  const amountInput = document.getElementById('crypto-usd-amount');
 
-                closeCryptoModal();
-                await refreshUserState();
-                notify('الطلب الآن قيد الانتظار لمدة 30 دقيقة للتحقق التلقائي', 'warning');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+  if (mode === 'buy_chicken') {
+    const cost = qtyState.chicken * PRICES.chicken;
+    summaryEl.textContent = `شراء ${qtyState.chicken} دجاجة — المبلغ: $${cost.toFixed(2)}`;
+    amountInput.value = cost;
+    amountWrapper.classList.add('is-hidden');
+  } else if (mode === 'buy_sheep') {
+    const cost = qtyState.sheep * PRICES.sheep;
+    summaryEl.textContent = `شراء ${qtyState.sheep} رأس غنم — المبلغ: $${cost.toFixed(2)}`;
+    amountInput.value = cost;
+    amountWrapper.classList.add('is-hidden');
+  } else {
+    summaryEl.textContent = 'إيداع رصيد في المحفظة عبر BTC أو XMR';
+    amountInput.value = 100;
+    amountWrapper.classList.remove('is-hidden');
+  }
 
-        window.updateQty = function(type, delta) {
-            if (type === 'chicken') {
-                qtyState.chicken = Math.max(1, qtyState.chicken + delta);
-                document.getElementById('chicken-qty').textContent = qtyState.chicken;
-                document.getElementById('chicken-total-cost').textContent = `$${qtyState.chicken * PRICES.chicken}`;
-            } else {
-                qtyState.sheep = Math.max(1, qtyState.sheep + delta);
-                document.getElementById('sheep-qty').textContent = qtyState.sheep;
-                document.getElementById('sheep-total-cost').textContent = `$${qtyState.sheep * PRICES.sheep}`;
-            }
-        };
+  selectCryptoCurrency(selectedCrypto);
+  document.getElementById('crypto-txid-input').value = '';
+  document.getElementById('crypto-modal').classList.add('active');
+};
+window.closeCryptoModal = function() {
+  document.getElementById('crypto-modal').classList.remove('active');
+};
+window.selectCryptoCurrency = function(coin) {
+  selectedCrypto = coin;
+  document.getElementById('modal-wallet-label').textContent = coin === 'btc' ? 'عنوان محفظة BTC:' : 'عنوان محفظة XMR:';
+  document.getElementById('modal-wallet-address').textContent = WALLETS[coin];
+};
 
-        window.purchaseFromBalance = async function(type) {
-            if (!currentUser) return openAuthModal('register');
-            try {
-                const res = await fetch(`${API_BASE}/api/purchase-balance`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail, type, qty: qtyState[type] })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'error');
-                await refreshUserState();
-                notify('تم الشراء بنجاح', 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+window.submitCryptoOrderToPending = function() {
+  if (!currentUser) return;
+  const txid = document.getElementById('crypto-txid-input').value.trim();
+  const amount = Number(document.getElementById('crypto-usd-amount').value);
+  const qty = currentPaymentMode === 'buy_chicken' ? qtyState.chicken : (currentPaymentMode === 'buy_sheep' ? qtyState.sheep : 0);
 
-        window.simulateOneDay = async function() {
-            if (!currentUser) return openAuthModal('register');
-            try {
-                const res = await fetch(`${API_BASE}/api/simulate-day`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'warning');
-                await refreshUserState();
-                notify(`تمت إضافة أرباح يوم واحد: +$${Number(data.daily).toFixed(2)}`, 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+  if (!txid) return notify('أدخل معرف التحويل (TXID)', 'warning');
+  if (amount <= 0) return notify('أدخل مبلغاً صحيحاً', 'warning');
 
-        // ============ الدعم الفني ============
-        window.openSupportModal = function() {
-            document.getElementById('support-modal').classList.add('active');
-        };
+  const user = getDBUser(activeEmail);
+  if (!user) return;
 
-        window.closeSupportModal = function() {
-            document.getElementById('support-modal').classList.remove('active');
-        };
+  const order = {
+    id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    mode: currentPaymentMode,
+    coin: selectedCrypto.toUpperCase(),
+    amount,
+    qty,
+    txid,
+    title: currentPaymentMode === 'deposit' ? 'إيداع رصيد' : (currentPaymentMode === 'buy_chicken' ? `شراء ${qty} دجاجة` : `شراء ${qty} رأس غنم`),
+    status: 'pending',
+    createdAt: Date.now(),
+    expiresAt: Date.now() + WAIT_DURATION_MS,
+    decisionReason: 'قيد التحقق التلقائي (24 ساعة)'
+  };
 
-        window.submitSupportMessage = async function() {
-            const msg = document.getElementById('support-message').value.trim();
-            if (!msg) return notify('اكتب رسالتك أولاً', 'warning');
+  user.pendingOrders.unshift(order);
+  setDBUser(activeEmail, user);
+  currentUser = user;
+  closeCryptoModal();
+  refreshCurrentUser();
+  notify('⏳ الطلب قيد الانتظار 24 ساعة ثم مراجعة إدارية', 'warning');
+};
 
-            try {
-                await fetch(`${API_BASE}/api/support-message`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: activeEmail || 'guest',
-                        message: msg,
-                        time: new Date().toISOString()
-                    })
-                });
-            } catch (e) {
-                // نحفظ محلياً كنسخة احتياطية
-                const local = JSON.parse(localStorage.getItem('dwf_support_msgs') || '[]');
-                local.push({ email: activeEmail || 'guest', message: msg, time: new Date().toISOString() });
-                localStorage.setItem('dwf_support_msgs', JSON.stringify(local));
-            }
+/* ---------- تحديث الكميات ---------- */
+window.updateQty = function(type, delta) {
+  if (type === 'chicken') {
+    qtyState.chicken = Math.max(1, qtyState.chicken + delta);
+    document.getElementById('chicken-qty').textContent = qtyState.chicken;
+    document.getElementById('chicken-total-cost').textContent = `$${qtyState.chicken * PRICES.chicken}`;
+  } else {
+    qtyState.sheep = Math.max(1, qtyState.sheep + delta);
+    document.getElementById('sheep-qty').textContent = qtyState.sheep;
+    document.getElementById('sheep-total-cost').textContent = `$${qtyState.sheep * PRICES.sheep}`;
+  }
+};
 
-            document.getElementById('support-message').value = '';
-            notify('✅ تم إرسال رسالتك، سيتواصل معك فريق الدعم قريباً', 'success');
-            closeSupportModal();
-        };
+/* ---------- الشراء من الرصيد ---------- */
+window.purchaseFromBalance = function(type) {
+  if (!currentUser) return openAuthModal('register');
+  const user = getDBUser(activeEmail);
+  const qty = qtyState[type];
+  const cost = qty * PRICES[type];
+  if (user.balance < cost) return notify('الرصيد غير كافٍ', 'error');
+  user.balance -= cost;
+  if (type === 'chicken') user.chickens += qty; else user.sheep += qty;
+  user.transactions.unshift({
+    label: `شراء ${qty} ${type === 'chicken' ? 'دجاجة' : 'رأس غنم'} من الرصيد`,
+    amount: `-$${cost.toFixed(2)}`,
+    positive: false,
+    time: new Date().toLocaleString('ar-EG')
+  });
+  setDBUser(activeEmail, user);
+  currentUser = user;
+  refreshCurrentUser();
+  notify('✅ تم الشراء بنجاح', 'success');
+};
 
-        // ============ حد السحب الشهري ============
-        function getLastWithdrawTimestamp() {
-            if (!activeEmail) return 0;
-            const stored = localStorage.getItem(`dwf_last_withdraw_${activeEmail}`);
-            return stored ? Number(stored) : 0;
-        }
+/* ---------- محاكاة يوم ---------- */
+window.simulateOneDay = function() {
+  if (!currentUser) return openAuthModal('register');
+  const user = getDBUser(activeEmail);
+  const daily = (user.chickens * DAILY_PROFIT.chicken) + (user.sheep * DAILY_PROFIT.sheep);
+  if (daily <= 0) return notify('لا تملك أي مواشي بعد', 'warning');
+  user.profits += daily;
+  user.transactions.unshift({
+    label: 'أرباح يوم واحد',
+    amount: `+$${daily.toFixed(2)}`,
+    positive: true,
+    time: new Date().toLocaleString('ar-EG')
+  });
+  setDBUser(activeEmail, user);
+  currentUser = user;
+  refreshCurrentUser();
+  notify(`تمت إضافة أرباح يوم: +$${daily.toFixed(2)}`, 'success');
+};
 
-        function setLastWithdrawTimestamp() {
-            if (!activeEmail) return;
-            localStorage.setItem(`dwf_last_withdraw_${activeEmail}`, String(Date.now()));
-        }
+/* ---------- الدعم الفني ---------- */
+window.openSupportModal = function() { document.getElementById('support-modal').classList.add('active'); };
+window.closeSupportModal = function() { document.getElementById('support-modal').classList.remove('active'); };
+window.submitSupportMessage = function() {
+  const msg = document.getElementById('support-message').value.trim();
+  if (!msg) return notify('اكتب رسالتك أولاً', 'warning');
+  const local = JSON.parse(localStorage.getItem('dwf_support_msgs') || '[]');
+  local.push({ email: activeEmail || 'guest', message: msg, time: new Date().toISOString() });
+  localStorage.setItem('dwf_support_msgs', JSON.stringify(local));
+  document.getElementById('support-message').value = '';
+  notify('✅ تم إرسال رسالتك', 'success');
+  closeSupportModal();
+};
 
-        function canWithdrawThisMonth() {
-            const last = getLastWithdrawTimestamp();
-            if (!last) return true;
-            const lastDate = new Date(last);
-            const now = new Date();
-            return (now.getFullYear() > lastDate.getFullYear()) ||
-                   (now.getFullYear() === lastDate.getFullYear() && now.getMonth() > lastDate.getMonth());
-        }
+/* ---------- حد السحب الشهري ---------- */
+function canWithdrawThisMonth(user) {
+  if (!user || !user.lastWithdraw) return true;
+  const last = new Date(user.lastWithdraw);
+  const now = new Date();
+  return (now.getFullYear() > last.getFullYear()) ||
+         (now.getFullYear() === last.getFullYear() && now.getMonth() > last.getMonth());
+}
+function getWithdrawStatusText(user) {
+  if (!user || !user.lastWithdraw) return 'لم يتم السحب بعد';
+  const d = new Date(user.lastWithdraw);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+function renderWithdrawLimitUI() {
+  const availableEl = document.getElementById('withdraw-available');
+  const statusBadge = document.getElementById('withdraw-status-badge');
+  const lastDateEl = document.getElementById('last-withdraw-date');
+  const withdrawBtn = document.getElementById('withdraw-btn');
+  if (!availableEl || !statusBadge || !lastDateEl || !withdrawBtn) return;
 
-        function getWithdrawStatusText() {
-            const last = getLastWithdrawTimestamp();
-            if (!last) return 'لم يتم السحب بعد';
-            const d = new Date(last);
-            return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
-        }
+  const profits = currentUser ? Number(currentUser.profits || 0) : 0;
+  availableEl.textContent = `$${profits.toFixed(2)}`;
+  lastDateEl.textContent = currentUser ? getWithdrawStatusText(currentUser) : 'لم يتم السحب بعد';
 
-        function renderWithdrawLimitUI() {
-            const availableEl = document.getElementById('withdraw-available');
-            const statusBadge = document.getElementById('withdraw-status-badge');
-            const lastDateEl = document.getElementById('last-withdraw-date');
-            const withdrawBtn = document.getElementById('withdraw-btn');
+  const canWithdraw = currentUser ? canWithdrawThisMonth(currentUser) : false;
+  const hasProfits = profits > 0;
 
-            if (!availableEl || !statusBadge || !lastDateEl || !withdrawBtn) return;
+  if (!currentUser) {
+    statusBadge.textContent = 'سجّل الدخول';
+    statusBadge.className = 'px-2 py-0.5 rounded-full bg-slate-500/30 text-slate-200 text-[10px] font-black';
+    withdrawBtn.disabled = true;
+    withdrawBtn.style.opacity = '0.5';
+    withdrawBtn.style.cursor = 'not-allowed';
+    withdrawBtn.textContent = 'سحب الأرباح';
+  } else if (!canWithdraw) {
+    statusBadge.textContent = 'استُخدم هذا الشهر';
+    statusBadge.className = 'px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 text-[10px] font-black';
+    withdrawBtn.disabled = true;
+    withdrawBtn.style.opacity = '0.5';
+    withdrawBtn.style.cursor = 'not-allowed';
+    withdrawBtn.textContent = '⏳ استُخدم السحب الشهري';
+  } else if (!hasProfits) {
+    statusBadge.textContent = 'لا توجد أرباح';
+    statusBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[10px] font-black';
+    withdrawBtn.disabled = true;
+    withdrawBtn.style.opacity = '0.5';
+    withdrawBtn.style.cursor = 'not-allowed';
+    withdrawBtn.textContent = 'سحب الأرباح';
+  } else {
+    statusBadge.textContent = '✅ متاح';
+    statusBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black';
+    withdrawBtn.disabled = false;
+    withdrawBtn.style.opacity = '1';
+    withdrawBtn.style.cursor = 'pointer';
+    withdrawBtn.textContent = 'سحب الأرباح';
+  }
+}
 
-            const profits = currentUser ? Number(currentUser.profits || 0) : 0;
-            availableEl.textContent = `$${profits.toFixed(2)}`;
-            lastDateEl.textContent = getWithdrawStatusText();
+window.collectProfits = function() {
+  if (!currentUser) return openAuthModal('register');
+  if (!canWithdrawThisMonth(currentUser)) {
+    return notify('⛔ يمكنك السحب مرة واحدة فقط شهرياً. آخر سحب: ' + getWithdrawStatusText(currentUser), 'warning');
+  }
+  const user = getDBUser(activeEmail);
+  const profits = Number(user.profits || 0);
+  if (profits <= 0) return notify('لا توجد أرباح قابلة للسحب حالياً', 'info');
 
-            const canWithdraw = canWithdrawThisMonth();
-            const hasProfits = profits > 0;
+  user.balance += profits;
+  user.transactions.unshift({
+    label: 'سحب الأرباح إلى الرصيد',
+    amount: `+$${profits.toFixed(2)}`,
+    positive: true,
+    time: new Date().toLocaleString('ar-EG')
+  });
+  user.profits = 0;
+  user.lastWithdraw = Date.now();
+  setDBUser(activeEmail, user);
+  currentUser = user;
+  refreshCurrentUser();
+  notify(`✅ تم تحويل $${profits.toFixed(2)} إلى رصيدك`, 'success');
+};
 
-            if (!currentUser) {
-                statusBadge.textContent = 'سجّل الدخول';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-slate-500/30 text-slate-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            } else if (!canWithdraw) {
-                statusBadge.textContent = 'استُخدم هذا الشهر';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = '⏳ استُخدم السحب الشهري';
-            } else if (!hasProfits) {
-                statusBadge.textContent = 'لا توجد أرباح';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[10px] font-black';
-                withdrawBtn.disabled = true;
-                withdrawBtn.style.opacity = '0.5';
-                withdrawBtn.style.cursor = 'not-allowed';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            } else {
-                statusBadge.textContent = '✅ متاح';
-                statusBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black';
-                withdrawBtn.disabled = false;
-                withdrawBtn.style.opacity = '1';
-                withdrawBtn.style.cursor = 'pointer';
-                withdrawBtn.textContent = 'سحب الأرباح';
-            }
-        }
+/* ---------- عرض الطلبات ---------- */
+function formatRemaining(ms) {
+  if (ms <= 0) return '00:00';
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
 
-        window.collectProfits = async function() {
-            if (!currentUser) return openAuthModal('register');
+function statusBadgeHTML(status) {
+  if (status === 'pending') return '<span class="badge-pending px-2 py-1 rounded-full text-[10px] font-black">⏳ قيد الانتظار (24 س)</span>';
+  if (status === 'awaiting_admin') return '<span class="badge-waiting px-2 py-1 rounded-full text-[10px] font-black">🟡 بانتظار الموافقة الإدارية</span>';
+  if (status === 'approved') return '<span class="badge-approved px-2 py-1 rounded-full text-[10px] font-black">✅ تمت الموافقة</span>';
+  if (status === 'rejected') return '<span class="badge-rejected px-2 py-1 rounded-full text-[10px] font-black">❌ مرفوض</span>';
+  return '';
+}
 
-            if (!canWithdrawThisMonth()) {
-                return notify('⛔ يمكنك السحب مرة واحدة فقط شهرياً. آخر سحب كان في ' + getWithdrawStatusText(), 'warning');
-            }
+function renderPendingOrdersOnly() {
+  const container = document.getElementById('pending-orders-list');
+  const banner = document.getElementById('pending-banner');
+  if (!container) return;
 
-            const profits = Number(currentUser.profits || 0);
-            if (profits <= 0) {
-                return notify('لا توجد أرباح قابلة للسحب حالياً', 'info');
-            }
+  if (!currentUser || !currentUser.pendingOrders || !currentUser.pendingOrders.length) {
+    if (banner) banner.classList.add('is-hidden');
+    container.innerHTML = `<div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">لا توجد طلبات حالياً.</div>`;
+    return;
+  }
 
-            try {
-                const res = await fetch(`${API_BASE}/api/collect-profits`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeEmail })
-                });
-                const data = await res.json();
-                if (!res.ok) return notify(data.error, 'info');
+  const now = Date.now();
+  const actionable = currentUser.pendingOrders.filter(o => o.status === 'pending' || o.status === 'awaiting_admin');
+  if (banner) {
+    if (actionable.length > 0) {
+      banner.classList.remove('is-hidden');
+      const first = actionable[0];
+      const txt = first.status === 'pending'
+        ? `⏳ لديك طلب قيد الانتظار — متبقي ${formatRemaining(first.expiresAt - now)}`
+        : `🟡 لديك طلب بانتظار الموافقة الإدارية`;
+      document.getElementById('pending-banner-text').textContent = txt;
+    } else {
+      banner.classList.add('is-hidden');
+    }
+  }
 
-                setLastWithdrawTimestamp();
-                await refreshUserState();
-                notify(`✅ تم تحويل $${profits.toFixed(2)} إلى رصيدك (السحب الشهري مستخدم)`, 'success');
-            } catch (err) {
-                notify('تعذر الاتصال بالخادم', 'error');
-            }
-        };
+  container.innerHTML = currentUser.pendingOrders.slice(0, 20).map(order => {
+    let extra = '';
+    if (order.status === 'pending') extra = `<span class="text-xs font-black text-amber-700">متبقي: ${formatRemaining(order.expiresAt - now)}</span>`;
+    return `
+      <div class="p-5 rounded-2xl bg-white border-2 ${order.status === 'awaiting_admin' ? 'border-sky-400' : (order.status === 'approved' ? 'border-emerald-300' : (order.status === 'rejected' ? 'border-rose-300' : 'border-amber-400'))} space-y-2">
+        <div class="flex items-center justify-between">
+          ${statusBadgeHTML(order.status)}
+          ${extra}
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-black text-sm text-slate-900">${order.title} (${order.coin})</div>
+            <div class="text-[11px] font-mono text-slate-500">TXID: ${(order.txid || '').slice(0, 18)}...</div>
+          </div>
+          <span class="text-lg font-black text-slate-900">$${Number(order.amount).toFixed(2)}</span>
+        </div>
+        ${order.decisionReason ? `<div class="text-[11px] text-slate-600 font-bold">${order.decisionReason}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
 
-        function formatRemaining(ms) {
-            if (ms <= 0) return '00:00';
-            const totalSec = Math.floor(ms / 1000);
-            const m = Math.floor(totalSec / 60);
-            const s = totalSec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
+/* ---------- عرض الواجهة ---------- */
+function renderAll() {
+  const isAuth = Boolean(currentUser);
+  document.getElementById('guest-header-controls').classList.toggle('is-hidden', isAuth);
+  document.getElementById('user-header-controls').classList.toggle('is-hidden', !isAuth);
+  document.getElementById('hero-register-btn').classList.toggle('is-hidden', isAuth);
 
-        function renderPendingOrdersOnly() {
-            const container = document.getElementById('pending-orders-list');
-            const banner = document.getElementById('pending-banner');
+  const balance = isAuth ? Number(currentUser.balance || 0) : 0;
+  const profits = isAuth ? Number(currentUser.profits || 0) : 0;
+  const chickens = isAuth ? Number(currentUser.chickens || 0) : 0;
+  const sheep = isAuth ? Number(currentUser.sheep || 0) : 0;
+  const dailyTotal = (chickens * DAILY_PROFIT.chicken) + (sheep * DAILY_PROFIT.sheep);
 
-            if (!currentUser || !currentUser.pendingOrders || !currentUser.pendingOrders.length) {
-                banner.classList.add('is-hidden');
-                container.innerHTML = `<div class="col-span-full p-5 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-semibold">لا توجد طلبات قيد الانتظار حالياً.</div>`;
-                return;
-            }
+  if (isAuth) {
+    document.getElementById('header-user-name').textContent = currentUser.fullName;
+    document.getElementById('header-user-email').textContent = currentUser.email;
+    document.getElementById('wallet-owner-title').textContent = `محفظة: ${currentUser.fullName}`;
+    // إظهار زر الإدارة فقط للبريد admin@farm.com
+    const adminBtn = document.getElementById('admin-btn');
+    if (currentUser.email === 'admin@farm.com') adminBtn.classList.remove('is-hidden');
+    else adminBtn.classList.add('is-hidden');
+  } else {
+    document.getElementById('wallet-owner-title').textContent = 'حساب زائر (سجّل الدخول)';
+  }
 
-            const now = Date.now();
-            const pendingList = currentUser.pendingOrders.filter(o => o.status === 'pending');
-            if (pendingList.length > 0) {
-                banner.classList.remove('is-hidden');
-                document.getElementById('pending-banner-text').textContent =
-                    `⏳ لديك (${pendingList.length}) طلب قيد التحقق التلقائي على البلوكشين — المتبقي: ${formatRemaining(pendingList[0].expiresAt - now)}`;
-            } else {
-                banner.classList.add('is-hidden');
-            }
+  document.getElementById('header-balance').textContent = `$${balance.toFixed(2)}`;
+  document.getElementById('card-balance').textContent = `$${balance.toFixed(2)}`;
+  document.getElementById('card-profits').textContent = `$${profits.toFixed(2)}`;
+  document.getElementById('card-chickens-count').textContent = `${chickens} دجاجة`;
+  document.getElementById('card-sheep-count').textContent = `${sheep} رأس`;
+  document.getElementById('card-daily-income').textContent = `$${dailyTotal.toFixed(2)} / يوم`;
+  document.getElementById('barn-chickens').textContent = `${chickens} دجاجة`;
+  document.getElementById('barn-chickens-daily').textContent = `$${(chickens * DAILY_PROFIT.chicken).toFixed(2)} / يوم`;
+  document.getElementById('barn-sheep').textContent = `${sheep} رأس`;
+  document.getElementById('barn-sheep-daily').textContent = `$${(sheep * DAILY_PROFIT.sheep).toFixed(2)} / يوم`;
 
-            container.innerHTML = currentUser.pendingOrders.slice(0, 10).map(order => {
-                if (order.status === 'pending') {
-                    return `
-                        <div class="p-5 rounded-2xl bg-white border-2 border-amber-400 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs">⏳ قيد الانتظار (30 دقيقة)</span>
-                                <span class="text-xs font-black text-amber-700">متبقي: ${formatRemaining(order.expiresAt - now)}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <div class="font-black text-sm text-slate-900">${order.title} (${order.coin})</div>
-                                    <div class="text-[11px] font-mono text-slate-500">TXID: ${order.txid.slice(0, 16)}...</div>
-                                </div>
-                                <span class="text-lg font-black text-slate-900">$${Number(order.amount).toFixed(2)}</span>
-                            </div>
-                        </div>
-                    `;
-                }
-                if (order.status === 'approved') {
-                    return `
-                        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-1">
-                            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs">✅ مقبول تلقائياً</span>
-                            <div class="font-black text-sm text-slate-900 pt-1">${order.title} (${order.coin}) — $${Number(order.amount).toFixed(2)}</div>
-                            <div class="text-[11px] text-emerald-800 font-bold">${order.decisionReason || ''}</div>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-300 space-y-1">
-                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-xs">❌ مرفوض تلقائياً</span>
-                        <div class="font-black text-sm text-slate-900 pt-1">${order.title} (${order.coin}) — $${Number(order.amount).toFixed(2)}</div>
-                        <div class="text-[11px] text-rose-700 font-bold">${order.decisionReason || 'لم يتم تأكيد التحويل'}</div>
-                    </div>
-                `;
-            }).join('');
-        }
+  renderPendingOrdersOnly();
 
-        function renderAll() {
-            const isAuth = Boolean(currentUser);
-            document.getElementById('guest-header-controls').classList.toggle('is-hidden', isAuth);
-            document.getElementById('user-header-controls').classList.toggle('is-hidden', !isAuth);
-            document.getElementById('hero-register-btn').classList.toggle('is-hidden', isAuth);
+  const list = document.getElementById('tx-history-list');
+  if (!isAuth) {
+    list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>`;
+  } else if (!currentUser.transactions.length) {
+    list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">لا توجد عمليات بعد.</div>`;
+  } else {
+    list.innerHTML = currentUser.transactions.slice(0, 20).map(t => `
+      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+        <div>
+          <div class="font-extrabold text-slate-900">${t.label}</div>
+          <div class="text-slate-400 text-[11px]">${t.time}</div>
+        </div>
+        <span class="font-black ${t.positive ? 'text-emerald-700' : 'text-rose-600'}">${t.amount}</span>
+      </div>
+    `).join('');
+  }
 
-            const balance = isAuth ? Number(currentUser.balance || 0) : 0;
-            const profits = isAuth ? Number(currentUser.profits || 0) : 0;
-            const chickens = isAuth ? Number(currentUser.chickens || 0) : 0;
-            const sheep = isAuth ? Number(currentUser.sheep || 0) : 0;
-            const dailyTotal = (chickens * DAILY_PROFIT.chicken) + (sheep * DAILY_PROFIT.sheep);
+  renderWithdrawLimitUI();
+}
 
-            if (isAuth) {
-                document.getElementById('header-user-name').textContent = currentUser.fullName;
-                document.getElementById('header-user-email').textContent = currentUser.email;
-                document.getElementById('wallet-owner-title').textContent = `محفظة: ${currentUser.fullName}`;
-            } else {
-                document.getElementById('wallet-owner-title').textContent = 'حساب زائر (سجّل الدخول)';
-            }
+/* ---------- لوحة الإدارة ---------- */
+window.openAdminPanel = function() {
+  if (!currentUser || currentUser.email !== 'admin@farm.com') {
+    return notify('غير مصرح لك بالوصول', 'error');
+  }
+  const pass = prompt('أدخل كلمة مرور الإدارة:');
+  if (pass !== ADMIN_PASSWORD) return notify('كلمة المرور غير صحيحة', 'error');
+  renderAdminOrders();
+  document.getElementById('admin-modal').classList.add('active');
+};
+window.closeAdminPanel = function() {
+  document.getElementById('admin-modal').classList.remove('active');
+};
 
-            document.getElementById('header-balance').textContent = `$${balance.toFixed(2)}`;
-            document.getElementById('card-balance').textContent = `$${balance.toFixed(2)}`;
-            document.getElementById('card-profits').textContent = `$${profits.toFixed(2)}`;
-            document.getElementById('card-chickens-count').textContent = `${chickens} دجاجة`;
-            document.getElementById('card-sheep-count').textContent = `${sheep} رأس`;
-            document.getElementById('card-daily-income').textContent = `$${dailyTotal.toFixed(2)} / يوم`;
+function renderAdminOrders() {
+  const tbody = document.querySelector('#admin-orders-table tbody');
+  const db = loadDB();
+  const rows = [];
+  Object.values(db.users).forEach(u => {
+    (u.pendingOrders || []).forEach(o => {
+      if (o.status === 'awaiting_admin') {
+        rows.push({ userEmail: u.email, userName: u.fullName, order: o });
+      }
+    });
+  });
 
-            document.getElementById('barn-chickens').textContent = `${chickens} دجاجة`;
-            document.getElementById('barn-chickens-daily').textContent = `$${(chickens * DAILY_PROFIT.chicken).toFixed(2)} / يوم`;
-            document.getElementById('barn-sheep').textContent = `${sheep} رأس`;
-            document.getElementById('barn-sheep-daily').textContent = `$${(sheep * DAILY_PROFIT.sheep).toFixed(2)} / يوم`;
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center text-xs text-slate-500 py-4">لا توجد طلبات بانتظار المراجعة الإدارية.</td></tr>`;
+    return;
+  }
 
-            renderPendingOrdersOnly();
+  tbody.innerHTML = rows.map(r => {
+    const o = r.order;
+    return `
+      <tr>
+        <td>${r.userName}<br><span class="text-[10px] text-slate-500">${r.userEmail}</span></td>
+        <td>${o.title}</td>
+        <td>${o.coin}</td>
+        <td>$${Number(o.amount).toFixed(2)}</td>
+        <td>${o.qty || '-'}</td>
+        <td class="font-mono text-[10px]">${(o.txid || '').slice(0, 16)}...</td>
+        <td>${statusBadgeHTML(o.status)}</td>
+        <td class="whitespace-nowrap">
+          <button onclick="adminApprove('${r.userEmail}','${o.id}')" class="btn-primary px-2 py-1 text-[11px] mb-1">✅ موافقة</button>
+          <button onclick="adminReject('${r.userEmail}','${o.id}')" class="btn-danger px-2 py-1 text-[11px]">❌ رفض</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
 
-            const list = document.getElementById('tx-history-list');
-            if (!isAuth) {
-                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">سجّل الدخول لعرض سجل العمليات.</div>`;
-            } else if (!currentUser.transactions.length) {
-                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-center text-xs text-slate-500 font-semibold">لا توجد عمليات بعد.</div>`;
-            } else {
-                list.innerHTML = currentUser.transactions.slice(0, 20).map(t => `
-                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                        <div>
-                            <div class="font-extrabold text-slate-900">${t.label}</div>
-                            <div class="text-slate-400 text-[11px]">${t.time}</div>
-                        </div>
-                        <span class="font-black ${t.positive ? 'text-emerald-700' : 'text-rose-600'}">${t.amount}</span>
-                    </div>
-                `).join('');
-            }
+window.adminApprove = function(userEmail, orderId) {
+  const db = loadDB();
+  const user = db.users[userEmail];
+  if (!user) return;
+  const order = user.pendingOrders.find(o => o.id === orderId);
+  if (!order || order.status !== 'awaiting_admin') return notify('الطلب غير متاح للموافقة', 'warning');
 
-            renderWithdrawLimitUI();
-        }
+  // تطبيق الطلب
+  if (order.mode === 'deposit') {
+    user.balance += Number(order.amount);
+    user.transactions.unshift({
+      label: `إيداع مقبول (${order.coin})`,
+      amount: `+$${Number(order.amount).toFixed(2)}`,
+      positive: true,
+      time: new Date().toLocaleString('ar-EG')
+    });
+  } else if (order.mode === 'buy_chicken') {
+    user.chickens += Number(order.qty);
+    user.transactions.unshift({
+      label: `شراء ${order.qty} دجاجة (مقبول)`,
+      amount: `-$${Number(order.amount).toFixed(2)}`,
+      positive: false,
+      time: new Date().toLocaleString('ar-EG')
+    });
+  } else if (order.mode === 'buy_sheep') {
+    user.sheep += Number(order.qty);
+    user.transactions.unshift({
+      label: `شراء ${order.qty} رأس غنم (مقبول)`,
+      amount: `-$${Number(order.amount).toFixed(2)}`,
+      positive: false,
+      time: new Date().toLocaleString('ar-EG')
+    });
+  }
 
-        function notify(message, type = 'info') {
-            const box = document.getElementById('toast-box');
-            const el = document.createElement('div');
-            const themes = {
-                success: 'background:#064e3b; color:#ffffff; border-right:5px solid #34d399;',
-                error: 'background:#881337; color:#ffffff; border-right:5px solid #fb7185;',
-                warning: 'background:#78350f; color:#ffffff; border-right:5px solid #fbbf24;',
-                info: 'background:#0f172a; color:#ffffff; border-right:5px solid #38bdf8;'
-            };
-            el.className = 'toast-item';
-            el.style.cssText = themes[type] || themes.info;
-            el.textContent = message;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 4000);
-        }
+  order.status = 'approved';
+  order.decisionReason = 'تمت الموافقة يدوياً من الإدارة';
+  db.users[userEmail] = user;
+  saveDB(db);
 
-        window.addEventListener('DOMContentLoaded', () => {
-            refreshUserState();
-        });
-    </script>
+  if (activeEmail === userEmail) refreshCurrentUser();
+  renderAdminOrders();
+  notify(`✅ تمت الموافقة على طلب ${userEmail}`, 'success');
+};
+
+window.adminReject = function(userEmail, orderId) {
+  const db = loadDB();
+  const user = db.users[userEmail];
+  if (!user) return;
+  const order = user.pendingOrders.find(o => o.id === orderId);
+  if (!order || order.status !== 'awaiting_admin') return notify('الطلب غير متاح', 'warning');
+  order.status = 'rejected';
+  order.decisionReason = 'تم الرفض يدوياً من الإدارة';
+  db.users[userEmail] = user;
+  saveDB(db);
+  if (activeEmail === userEmail) refreshCurrentUser();
+  renderAdminOrders();
+  notify(`❌ تم رفض طلب ${userEmail}`, 'info');
+};
+
+/* ---------- إشعارات ---------- */
+function notify(message, type = 'info') {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  const themes = {
+    success: 'background:#064e3b;color:#fff;border-right:5px solid #34d399;',
+    error: 'background:#881337;color:#fff;border-right:5px solid #fb7185;',
+    warning: 'background:#78350f;color:#fff;border-right:5px solid #fbbf24;',
+    info: 'background:#0f172a;color:#fff;border-right:5px solid #38bdf8;'
+  };
+  el.className = 'toast-item';
+  el.style.cssText = themes[type] || themes.info;
+  el.textContent = message;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+/* ---------- تهيئة ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  // إنشاء حساب المدير تلقائياً إذا لم يوجد
+  const db = loadDB();
+  if (!db.users['admin@farm.com']) {
+    db.users['admin@farm.com'] = {
+      fullName: 'الإدارة',
+      email: 'admin@farm.com',
+      password: 'admin123@admin',
+      balance: 0,
+      profits: 0,
+      chickens: 0,
+      sheep: 0,
+      pendingOrders: [],
+      transactions: [],
+      lastWithdraw: 0,
+      createdAt: Date.now()
+    };
+    saveDB(db);
+  }
+  refreshCurrentUser();
+});
+</script>
 </body>
 </html>
